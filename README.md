@@ -1,0 +1,47 @@
+# 🚀 Webtivus LMS - Next-Gen Learning Management System for WordPress
+
+**Webtivus LMS** is an enterprise-grade, ultra-advanced WordPress Learning Management System designed to surpass existing platforms (like Tutor LMS & LearnDash) with native AI automation, next-gen video security, and interactive developer sandboxes.
+
+---
+
+## ✨ Features Breakdown
+
+### 1. Tutor LMS Equivalent & Enhanced Modules
+* **Course & Curriculum Builder:** Drag-and-drop course, topic, and lesson creator with zero clutter.
+* **Modern Distraction-Free Player:** Fullscreen, responsive player with seamless playlist navigation, dark mode, and progress tracking.
+* **Advanced Quiz System:** Multi-choice, Single choice, True/False, and Open-ended questions with passing grades, timers, and attempt limits.
+* **Assignments & Grading:** Homework submission, deadlines, and scoring system.
+* **Certificate Engine & Verification:** Dynamic certificate generator with unique 64-character SHA-256 verification hash and public online validation.
+* **Multi-Instructor Marketplace:** Multi-teacher profiles, automated commission sharing (default 70/30 split), balance tracking, and withdrawal requests (Bank, bKash, Nagad, PayPal, Stripe).
+* **Content Drip & Prerequisites:** Progressive module unlocking.
+
+---
+
+### 2. Next-Gen Superpowers (Exclusive to Webtivus LMS) 🛡️ 🤖
+* **Anti-Piracy Dynamic Watermarking:** Injects a dynamic HTML5 Canvas watermark over lesson videos containing the student's real username, email, and IP address, floating subtly to prevent screen recording and video theft.
+* **Exam Proctoring & Anti-Cheat:** Detects student tab switches and window blur events during quizzes, records switch violations in the database, and alerts students instantly.
+* **AI Course Blueprint Generator:** Generates full modules, lesson titles, and quizzes from a single course title in seconds.
+* **AI In-Player Tutor:** Students can chat with a contextual AI assistant directly beside any video lesson.
+* **Interactive Code Playground:** Allows tech and programming instructors to embed live HTML/CSS/JavaScript and Python sandboxes inside lessons with real-time browser preview.
+
+---
+
+## 🗂️ Database Architecture (Custom Scalable Tables)
+Webtivus LMS bypasses WordPress postmeta bottlenecks by maintaining high-performance custom tables:
+1. `wp_webtivus_topics` - Course topics and module hierarchy
+2. `wp_webtivus_enrolments` - Student enrollment state and validity
+3. `wp_webtivus_progress` - Real-time lesson watch time and completion
+4. `wp_webtivus_quiz_attempts` - Attempt scoring, duration, and tab switch count
+5. `wp_webtivus_quiz_answers` - Student question responses
+6. `wp_webtivus_assignment_submissions` - Assignment files and reviews
+7. `wp_webtivus_earnings` - Multi-instructor revenue breakdown
+8. `wp_webtivus_withdrawals` - Payout requests and statuses
+9. `wp_webtivus_qa` - Course and lesson Q&A discussions
+10. `wp_webtivus_issued_certificates` - Unique certificate hashes for public validation
+
+---
+
+## 📌 Shortcodes Included
+* `[webtivus_courses]` - Course catalog grid with price badges and enrollment actions.
+* `[webtivus_student_dashboard]` - Student learning dashboard with progress bars and certificates.
+* `[webtivus_instructor_dashboard]` - Instructor revenue metrics, balance, and withdrawal requests.
