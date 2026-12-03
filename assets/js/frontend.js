@@ -652,4 +652,184 @@ jQuery(document).ready(function($) {
 			$grid.append(item);
 		});
 	});
+
+	// Activate Instructor Privileges (Student -> Instructor Application)
+	$(document).on('click', '#btn-activate-instructor-role', function(e) {
+		e.preventDefault();
+		var $btn = $(this);
+		$btn.prop('disabled', true).text('⏳ Activating...');
+		$.post(webtivusLMS.ajaxUrl, {
+			action: 'webtivus_apply_instructor',
+			nonce: webtivusLMS.nonce
+		}, function(res) {
+			if (res && res.success) {
+				$('#activate-instructor-msg').html('<span style="color:#10b981;">' + res.data.message + '</span>');
+				setTimeout(function() { window.location.reload(); }, 1000);
+			} else {
+				$btn.prop('disabled', false).text('🚀 Activate Instructor Privileges Now →');
+				$('#activate-instructor-msg').html('<span style="color:#ef4444;">' + (res && res.data ? res.data.message : 'Error') + '</span>');
+			}
+		}).fail(function() {
+			$btn.prop('disabled', false).text('🚀 Activate Instructor Privileges Now →');
+			$('#activate-instructor-msg').html('<span style="color:#ef4444;">Network error. Please try again.</span>');
+		});
+	});
+
+	// Student & Instructor Login / Registration Portal
+	if ($('.webtivus-student-auth-container').length && ($('#webtivus-student-login-form').length || $('#webtivus-student-register-form').length)) {
+		var authCfg = window.webtivusAuthConfig || {};
+		var authAjaxUrl = authCfg.ajaxUrl || (window.webtivusLMS && window.webtivusLMS.ajaxUrl) || '';
+		var tabs = document.querySelectorAll('.webtivus-auth-tabs .auth-tab-btn');
+		var panes = {
+			'tab-login': document.getElementById('pane-tab-login'),
+			'tab-register': document.getElementById('pane-tab-register')
+		};
+
+		tabs.forEach(function(btn) {
+			btn.addEventListener('click', function() {
+				tabs.forEach(function(b) {
+					b.classList.remove('active');
+					b.blur();
+				});
+				btn.classList.add('active');
+				btn.blur();
+				var target = btn.getAttribute('data-tab');
+				for (var key in panes) {
+					if (panes[key]) {
+						panes[key].style.display = (key === target) ? 'block' : 'none';
+					}
+				}
+			});
+		});
+
+		var regRadios = document.querySelectorAll('input[name="account_type"]');
+		var submitBtn = document.getElementById('btn-register-submit');
+		var cardStudent = document.getElementById('card-account-student');
+		var cardInstructor = document.getElementById('card-account-instructor');
+		var regRedirect = document.getElementById('reg_form_redirect');
+		var explicitParam = authCfg.explicitParam || '';
+		var studentDashUrl = authCfg.studentDashUrl || '';
+		var instructorDashUrl = authCfg.instructorDashUrl || '';
+
+		function updateRoleUI(type) {
+			if (type === 'instructor') {
+				if (!explicitParam && regRedirect && instructorDashUrl) {
+					regRedirect.value = instructorDashUrl;
+				}
+				if (cardInstructor) {
+					cardInstructor.style.borderColor = 'var(--webtivus-primary, #10b981)';
+					cardInstructor.style.background = '#ecfdf5';
+					cardInstructor.style.color = '#065f46';
+				}
+				if (cardStudent) {
+					cardStudent.style.borderColor = '#cbd5e1';
+					cardStudent.style.background = '#ffffff';
+					cardStudent.style.color = '#334155';
+				}
+				if (submitBtn) {
+					submitBtn.innerHTML = 'Register as Instructor →';
+					submitBtn.style.setProperty('background', 'var(--webtivus-primary, #10b981)', 'important');
+					submitBtn.style.setProperty('color', '#ffffff', 'important');
+					submitBtn.style.setProperty('border', 'none', 'important');
+				}
+			} else {
+				if (!explicitParam && regRedirect && studentDashUrl) {
+					regRedirect.value = studentDashUrl;
+				}
+				if (cardStudent) {
+					cardStudent.style.borderColor = 'var(--webtivus-primary, #10b981)';
+					cardStudent.style.background = '#ecfdf5';
+					cardStudent.style.color = '#065f46';
+				}
+				if (cardInstructor) {
+					cardInstructor.style.borderColor = '#cbd5e1';
+					cardInstructor.style.background = '#ffffff';
+					cardInstructor.style.color = '#334155';
+				}
+				if (submitBtn) {
+					submitBtn.innerHTML = 'Create Student Account →';
+					submitBtn.style.setProperty('background', 'var(--webtivus-primary, #10b981)', 'important');
+					submitBtn.style.setProperty('color', '#ffffff', 'important');
+					submitBtn.style.setProperty('border', 'none', 'important');
+				}
+			}
+		}
+
+		regRadios.forEach(function(r) {
+			r.addEventListener('change', function() {
+				updateRoleUI(r.value);
+			});
+		});
+
+		var toggleBtn = document.getElementById('btn-toggle-instructor-reg');
+		if (toggleBtn) {
+			toggleBtn.addEventListener('click', function() {
+				var regTabBtn = document.querySelector('.auth-tab-btn[data-tab="tab-register"]');
+				if (regTabBtn) regTabBtn.click();
+				var instRadio = document.querySelector('input[name="account_type"][value="instructor"]');
+				if (instRadio) {
+					instRadio.checked = true;
+					updateRoleUI('instructor');
+				}
+			});
+		}
+
+		if (authCfg.reqAccountType === 'instructor') {
+			var regTab = document.querySelector('.auth-tab-btn[data-tab="tab-register"]');
+			if (regTab) regTab.click();
+			updateRoleUI('instructor');
+		}
+
+		function handleAuthSubmit(formId, feedbackId, btnId) {
+			var form = document.getElementById(formId);
+			if (!form) return;
+			var feedback = document.getElementById(feedbackId);
+			var btn = document.getElementById(btnId);
+
+			form.addEventListener('submit', function(e) {
+				e.preventDefault();
+				var origText = btn.innerHTML;
+				btn.disabled = true;
+				btn.innerHTML = '⏳ Processing...';
+				feedback.style.display = 'none';
+				feedback.className = 'auth-form-feedback';
+
+				var formData = new FormData(form);
+
+				fetch(authAjaxUrl, {
+					method: 'POST',
+					body: formData
+				})
+				.then(function(res) { return res.json(); })
+				.then(function(data) {
+					btn.disabled = false;
+					btn.innerHTML = origText;
+					feedback.style.display = 'block';
+
+					if (data && data.success) {
+						feedback.className = 'auth-form-feedback success';
+						feedback.innerHTML = data.data.message || 'Success!';
+						if (data.data.redirect) {
+							setTimeout(function() {
+								window.location.href = data.data.redirect;
+							}, 800);
+						}
+					} else {
+						feedback.className = 'auth-form-feedback error';
+						feedback.innerHTML = (data && data.data && data.data.message) ? data.data.message : 'An error occurred. Please try again.';
+					}
+				})
+				.catch(function() {
+					btn.disabled = false;
+					btn.innerHTML = origText;
+					feedback.style.display = 'block';
+					feedback.className = 'auth-form-feedback error';
+					feedback.innerHTML = 'Network error. Please try again.';
+				});
+			});
+		}
+
+		handleAuthSubmit('webtivus-student-login-form', 'login-feedback', 'btn-login-submit');
+		handleAuthSubmit('webtivus-student-register-form', 'register-feedback', 'btn-register-submit');
+	}
 });

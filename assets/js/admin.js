@@ -1152,4 +1152,233 @@ jQuery(document).ready(function($) {
 			$btn.prop('disabled', false).text('✕ Reject');
 		});
 	});
+
+	// ==========================================
+	// Lesson CPT Code Playground Toggle
+	// ==========================================
+	var $playgroundCb = $('#webtivus_enable_code_playground');
+	var $sandboxFields = $('#sandbox-fields');
+	if ($playgroundCb.length && $sandboxFields.length) {
+		$playgroundCb.on('change', function() {
+			$sandboxFields.toggle($(this).is(':checked'));
+		});
+	}
+
+	// ==========================================
+	// Admin Settings Tabs, Color Sync & Watermark Preview
+	// ==========================================
+	if ($('.webtivus-admin-tab-btn').length) {
+		$('.webtivus-admin-tab-btn').on('click', function(e) {
+			e.preventDefault();
+			var tab = $(this).data('tab');
+			$('.webtivus-admin-tab-btn').removeClass('active').css({
+				'color': '#64748b',
+				'border-bottom': 'none',
+				'font-weight': '600'
+			});
+			$(this).addClass('active').css({
+				'color': '#0f172a',
+				'border-bottom': '3px solid #10b981',
+				'font-weight': '700'
+			});
+
+			$('.webtivus-admin-tab-pane').hide();
+			$('#' + tab).fadeIn(150, function() {
+				$(window).trigger('resize');
+			});
+		});
+
+		function bindColorSync(pickerId, textId) {
+			$('#' + pickerId).on('input change', function() {
+				$('#' + textId).val($(this).val());
+			});
+			$('#' + textId).on('input change', function() {
+				var val = $(this).val();
+				if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+					$('#' + pickerId).val(val);
+				}
+			});
+		}
+
+		bindColorSync('picker_primary', 'webtivus_primary_color');
+		bindColorSync('picker_hover', 'webtivus_primary_hover_color');
+		bindColorSync('picker_accent', 'webtivus_accent_color');
+		bindColorSync('picker_hero_start', 'webtivus_hero_bg_start');
+		bindColorSync('picker_hero_end', 'webtivus_hero_bg_end');
+		bindColorSync('picker_dark_bg', 'webtivus_player_dark_bg');
+
+		$('.preset-color-btn').on('click', function(e) {
+			e.preventDefault();
+			var p = $(this).data('primary');
+			var h = $(this).data('hover');
+			var a = $(this).data('accent');
+			var bg = $(this).data('bg');
+			var hs = $(this).data('hstart');
+			var he = $(this).data('hend');
+
+			$('#picker_primary, #webtivus_primary_color').val(p);
+			$('#picker_hover, #webtivus_primary_hover_color').val(h);
+			$('#picker_accent, #webtivus_accent_color').val(a);
+			$('#picker_dark_bg, #webtivus_player_dark_bg').val(bg);
+			if (hs) $('#picker_hero_start, #webtivus_hero_bg_start').val(hs);
+			if (he) $('#picker_hero_end, #webtivus_hero_bg_end').val(he);
+		});
+
+		$('.btn-insert-wm-tag').on('click', function(e) {
+			e.preventDefault();
+			var tag = $(this).data('tag');
+			var $input = $('#webtivus_watermark_text');
+			var cur = $input.val();
+			$input.val(cur ? (cur + ' ' + tag) : tag).trigger('input');
+		});
+
+		$('.btn-wm-preset').on('click', function(e) {
+			e.preventDefault();
+			var tpl = $(this).data('template');
+			$('#webtivus_watermark_text').val(tpl).trigger('input');
+		});
+
+		var wmPreviewCanvas = document.getElementById('webtivus-admin-wm-preview');
+		if (wmPreviewCanvas) {
+			var wmCtx = wmPreviewCanvas.getContext('2d');
+			var wmX = 20, wmY = 40, wmDx = 0.7, wmDy = 0.5;
+
+			function resizeWmPreview() {
+				if (wmPreviewCanvas.parentElement) {
+					wmPreviewCanvas.width = wmPreviewCanvas.parentElement.clientWidth;
+					wmPreviewCanvas.height = wmPreviewCanvas.parentElement.clientHeight;
+				}
+			}
+			resizeWmPreview();
+			$(window).on('resize', resizeWmPreview);
+
+			function drawAdminWatermark() {
+				if (!wmCtx) return;
+				wmCtx.clearRect(0, 0, wmPreviewCanvas.width, wmPreviewCanvas.height);
+
+				if ($('#webtivus_enable_watermark').is(':checked')) {
+					var rawText = $('#webtivus_watermark_text').val() || '{username} | {email} | IP: {ip}';
+					var sample = rawText
+						.replace(/{username}/g, 'john_doe')
+						.replace(/{email}/g, 'student@example.com')
+						.replace(/{name}/g, 'John Doe')
+						.replace(/{ip}/g, '192.168.1.102')
+						.replace(/{site_title}/g, 'LearnCraft')
+						.replace(/{date}/g, '2026-11-25');
+
+					var op = parseFloat($('#webtivus_watermark_opacity').val()) || 0.22;
+					var fs = parseInt($('#webtivus_watermark_fontsize').val(), 10) || 13;
+					var col = $('#webtivus_watermark_color').val() || '#ffffff';
+					var spMode = $('#webtivus_watermark_speed').val() || 'normal';
+
+					var mult = 1;
+					if (spMode === 'slow') mult = 0.5;
+					else if (spMode === 'fast') mult = 1.8;
+					else if (spMode === 'static') mult = 0;
+
+					var hex = col.replace('#', '');
+					if (hex.length === 3) hex = hex.split('').map(function(c) { return c + c; }).join('');
+					var r = parseInt(hex.substring(0, 2), 16) || 255;
+					var g = parseInt(hex.substring(2, 4), 16) || 255;
+					var b = parseInt(hex.substring(4, 6), 16) || 255;
+
+					wmCtx.font = fs + 'px monospace';
+					wmCtx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + op + ')';
+					wmCtx.fillText(sample, wmX, wmY);
+
+					if (mult > 0) {
+						wmX += wmDx * mult;
+						wmY += wmDy * mult;
+						var w = wmCtx.measureText(sample).width || 120;
+						if (wmX + w > wmPreviewCanvas.width || wmX < 10) wmDx = -wmDx;
+						if (wmY > wmPreviewCanvas.height - 15 || wmY < 25) wmDy = -wmDy;
+					}
+				}
+				requestAnimationFrame(drawAdminWatermark);
+			}
+			drawAdminWatermark();
+		}
+	}
+
+	// ==========================================
+	// Interactive Visual Shortcode Generator
+	// ==========================================
+	if ($('#sc_gen_type').length) {
+		function updateShortcodeGenerator() {
+			var type = $('#sc_gen_type').val();
+			var code = '';
+
+			if (type === 'single_card') {
+				$('#sc_field_single_card').show();
+				$('#sc_fields_grid').hide();
+				var courseId = $('#sc_gen_single_id').val() || '40';
+				code = '[webtivus_course_card id="' + courseId + '"]';
+			} else if (type === 'featured') {
+				$('#sc_field_single_card').hide();
+				$('#sc_fields_grid').show();
+				$('#sc_catalog_toggles').hide();
+				var fCols = $('#sc_gen_cols').val();
+				var fCount = $('#sc_gen_count').val();
+				var fCat = $('#sc_gen_cat').val();
+				var fPrice = $('#sc_gen_price').val();
+
+				code = '[webtivus_featured_courses';
+				if (fCount && fCount !== '3') code += ' count="' + fCount + '"';
+				if (fCols && fCols !== '3') code += ' columns="' + fCols + '"';
+				if (fCat) code += ' category="' + fCat + '"';
+				if (fPrice) code += ' price="' + fPrice + '"';
+				code += ']';
+			} else {
+				$('#sc_field_single_card').hide();
+				$('#sc_fields_grid').show();
+				$('#sc_catalog_toggles').show();
+				var cols = $('#sc_gen_cols').val();
+				var count = $('#sc_gen_count').val();
+				var cat = $('#sc_gen_cat').val();
+				var price = $('#sc_gen_price').val();
+				var showHero = $('#sc_gen_show_hero').is(':checked') ? 'yes' : 'no';
+				var showSearch = $('#sc_gen_show_search').is(':checked') ? 'yes' : 'no';
+				var showFilter = $('#sc_gen_show_filter').is(':checked') ? 'yes' : 'no';
+
+				code = '[webtivus_courses';
+				if (count && count !== '12') code += ' count="' + count + '"';
+				if (cols && cols !== '3') code += ' columns="' + cols + '"';
+				if (cat) code += ' category="' + cat + '"';
+				if (price) code += ' price="' + price + '"';
+				if (showHero === 'no') code += ' show_hero="no"';
+				if (showSearch === 'no') code += ' show_search="no"';
+				if (showFilter === 'no') code += ' show_filter="no"';
+				code += ']';
+			}
+
+			$('#sc_live_code_box').text(code);
+		}
+
+		$('#sc_gen_type, #sc_gen_single_id, #sc_gen_cols, #sc_gen_count, #sc_gen_cat, #sc_gen_price, #sc_gen_show_hero, #sc_gen_show_search, #sc_gen_show_filter').on('change input', function() {
+			updateShortcodeGenerator();
+		});
+
+		updateShortcodeGenerator();
+
+		$('#btn_copy_live_sc').on('click', function(e) {
+			e.preventDefault();
+			var text = $('#sc_live_code_box').text().trim();
+			navigator.clipboard.writeText(text).then(function() {
+				$('#sc_copy_toast').fadeIn(200).delay(2000).fadeOut(200);
+			});
+		});
+
+		$('.btn-quick-copy').on('click', function(e) {
+			e.preventDefault();
+			var $btn = $(this);
+			var text = $btn.data('code');
+			navigator.clipboard.writeText(text).then(function() {
+				var orig = $btn.text();
+				$btn.text('✓ Copied!').css('color', '#10b981');
+				setTimeout(function() {
+					$btn.text(orig).css('color', '');
+				}, 1800);
+			});
+		});
+	}
 });

@@ -124,17 +124,6 @@ class Webtivus_LMS_Lesson_CPT {
 				</p>
 			</div>
 		</div>
-		<script>
-		document.addEventListener('DOMContentLoaded', function() {
-			var cb = document.getElementById('webtivus_enable_code_playground');
-			var sf = document.getElementById('sandbox-fields');
-			if (cb && sf) {
-				cb.addEventListener('change', function() {
-					sf.style.display = cb.checked ? 'block' : 'none';
-				});
-			}
-		});
-		</script>
 		<?php
 	}
 

@@ -1,5 +1,5 @@
 === Webtivus LMS - Next-Gen Learning Management System ===
-Contributors: webtivusteam
+Contributors: webtivus
 Tags: lms, courses, education, quiz, elearning
 Requires at least: 6.2
 Tested up to: 7.1
@@ -31,14 +31,34 @@ Unlike traditional, bloated LMS plugins, Webtivus LMS delivers a modern, high-sp
 
 == External Services ==
 
-This plugin provides optional integrations with third-party Artificial Intelligence (AI) service providers. These services are only utilized when the site administrator explicitly supplies their own API credentials in **Webtivus LMS > Settings > Security & Anti-Piracy / AI Powerhouse**:
+This plugin connects to external third-party services only when enabled or configured by the site administrator or course instructors:
 
 1. **Google Gemini API**
    * **Provider:** Google LLC
-   * **Service URL:** https://ai.google.dev/
+   * **Service URL:** https://ai.google.dev/ (API endpoint: `https://generativelanguage.googleapis.com/v1beta/models/`)
    * **Terms of Service:** https://policies.google.com/terms
    * **Privacy Policy:** https://policies.google.com/privacy
-   * **What it does:** Generates course curriculum outlines, automates quiz question creation, and provides interactive in-player AI tutoring responses.
+   * **When requests happen:** Only when the site administrator supplies a Google Gemini API key in **Webtivus LMS > Settings > Security & Anti-Piracy / AI Powerhouse** and an instructor/administrator runs AI curriculum or quiz generation, or an enrolled student submits a question in the In-Player AI Tutor.
+   * **Data sent:** For curriculum generation, the course title; for quiz generation, the quiz title and parent course title; for the In-Player AI Tutor, the course title, current lesson or assignment title, up to 1,000 characters of plain-text lesson content, and the student's question. The plugin does not include student names, email addresses, or other personal account identifiers in the API request.
+   * **Why it is needed:** Powers optional AI-assisted course outline creation, automated quiz question generation, and contextual in-player tutoring responses.
+
+2. **Google Fonts**
+   * **Provider:** Google LLC
+   * **Service URL:** https://fonts.google.com/ (stylesheet endpoint: `https://fonts.googleapis.com/css2`)
+   * **Terms of Service:** https://policies.google.com/terms
+   * **Privacy Policy:** https://policies.google.com/privacy
+   * **When requests happen:** Only on frontend pages when the site administrator selects a custom Google Font (such as Inter, Poppins, Outfit, Montserrat, or Roboto) instead of the default `system` font stack in **Webtivus LMS > Settings**.
+   * **Data sent:** The visitor's browser requests the selected font stylesheet from Google Fonts, transmitting standard HTTP request metadata (such as the visitor's IP address and User-Agent) and the chosen font family parameter.
+   * **Why it is needed:** Loads optional custom web typography across the course catalog, lesson player, course cards, and dashboards.
+
+3. **YouTube & Vimeo Video Embeds**
+   * **Providers:** YouTube (Google LLC) and Vimeo.com, Inc.
+   * **Service URLs:** `https://www.youtube.com/embed/` and `https://player.vimeo.com/video/`
+   * **Terms of Service:** https://www.youtube.com/t/terms (YouTube) and https://vimeo.com/terms (Vimeo)
+   * **Privacy Policies:** https://policies.google.com/privacy (YouTube) and https://vimeo.com/privacy (Vimeo)
+   * **When requests happen:** When a visitor or enrolled student opens a lesson whose instructor-configured video source is set to YouTube or Vimeo.
+   * **Data sent:** The embedded `<iframe>` loads directly from YouTube or Vimeo in the user's browser, sending the video ID along with standard browser request metadata (such as IP address, User-Agent, referrer, and any active platform cookies).
+   * **Why it is needed:** Streams external lesson videos hosted on YouTube or Vimeo inside the distraction-free course lesson player.
 
 == Installation ==
 

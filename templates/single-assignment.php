@@ -299,47 +299,6 @@ $next_url  = $next_item ? get_permalink( $next_item['id'] ) : '';
 	</div>
 </div>
 
-<script>
-jQuery(document).ready(function($) {
-	// Assignment AJAX Submission Handler
-	$('#webtivus-assignment-form').on('submit', function(e) {
-		e.preventDefault();
-		var url = $('#assignment_project_url').val().trim();
-		var notes = $('#assignment_submission_content').val().trim();
-		var fullContent = (url ? 'Project URL: ' + url + "\n\n" : '') + notes;
-
-		if (!fullContent) {
-			$('#assignment-feedback-msg').html('<span style="color:#f87171;">⚠️ Please enter a project URL or submission notes.</span>');
-			return;
-		}
-
-		var $btn = $('#btn-submit-assignment');
-		$btn.prop('disabled', true).text('Submitting...');
-
-		$.post(webtivus_ajax.ajax_url, {
-			action: 'webtivus_submit_assignment',
-			nonce: webtivus_ajax.nonce,
-			assignment_id: <?php echo intval( $assignment_id ); ?>,
-			course_id: <?php echo intval( $course_id ); ?>,
-			submission_content: fullContent
-		}, function(res) {
-			$btn.prop('disabled', false).text('🔄 Re-Submit Assignment');
-			if (res.success) {
-				$('#assignment-feedback-msg').html('<span style="color:#34d399;">' + res.data.message + '</span>');
-				$('#btn-mark-complete, #btn-mark-complete-bottom').addClass('completed').text('✓ Completed');
-				$('.webtivus-progress-bar').css('width', res.data.progress + '%');
-				$('.progress-info span').text('Course Progress: ' + res.data.progress + '%');
-			} else {
-				$('#assignment-feedback-msg').html('<span style="color:#f87171;">' + (res.data ? res.data.message : 'Error') + '</span>');
-			}
-		}).fail(function() {
-			$btn.prop('disabled', false).text('🚀 Submit Assignment');
-			$('#assignment-feedback-msg').html('<span style="color:#f87171;">Server error occurred. Please try again.</span>');
-		});
-	});
-});
-</script>
-
 <?php
 wp_footer();
 ?>

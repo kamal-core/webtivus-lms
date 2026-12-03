@@ -103,6 +103,9 @@ class Webtivus_LMS {
 		wp_enqueue_script( 'webtivus-player-script', WEBTIVUS_LMS_URL . 'assets/js/player.js', array( 'jquery', 'webtivus-frontend-script' ), $ver_p_js, true );
 		wp_enqueue_script( 'webtivus-quiz-script', WEBTIVUS_LMS_URL . 'assets/js/quiz.js', array( 'jquery', 'webtivus-frontend-script' ), WEBTIVUS_LMS_VERSION, true );
 
+		$ver_inst_js = file_exists( WEBTIVUS_LMS_PATH . 'assets/js/instructor-dashboard.js' ) ? filemtime( WEBTIVUS_LMS_PATH . 'assets/js/instructor-dashboard.js' ) : WEBTIVUS_LMS_VERSION;
+		wp_register_script( 'webtivus-instructor-dashboard', WEBTIVUS_LMS_URL . 'assets/js/instructor-dashboard.js', array( 'jquery', 'webtivus-frontend-script' ), $ver_inst_js, true );
+
 		if ( is_user_logged_in() && ( current_user_can( 'upload_files' ) || current_user_can( 'webtivus_manage_courses' ) ) ) {
 			wp_enqueue_media();
 		}

@@ -1,0 +1,1204 @@
+# Copyright (C) 2026 Webtivus Team
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-03T15:40:29+00:00\n"
+"Project-Id-Version: Webtivus LMS - Next-Gen Learning Management System 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/webtivus-lms\n"
+"X-Domain: webtivus-lms\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: webtivus-lms.php:5
+msgid "Webtivus LMS - Next-Gen Learning Management System"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: webtivus-lms.php:7
+msgid "https://webtivus.com/lms"
+msgstr ""
+
+#. Description of the plugin
+#: webtivus-lms.php:9
+msgid "An ultra-advanced, all-in-one Learning Management System (LMS) with full course builder, interactive quizzes, video security, AI assistant, certificates, and multi-instructor marketplace."
+msgstr ""
+
+#. Author of the plugin
+#: webtivus-lms.php:13
+msgid "Webtivus Team"
+msgstr ""
+
+#. Author URI of the plugin
+#: webtivus-lms.php:15
+msgid "https://webtivus.com"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:37
+#: includes/Admin/class-admin-menu.php:38
+msgid "Enrolments & Orders"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:46
+msgid "Instructor Withdrawals"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:47
+msgid "Withdrawals"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:55
+msgid "Instructor Applications"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:56
+msgid "Instructors"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:64
+msgid "Webtivus LMS Settings"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:65
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1206
+#: includes/Admin/class-admin-menu.php:1233
+msgid "Unauthorized access."
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1211
+#: includes/Admin/class-admin-menu.php:1238
+msgid "Invalid user ID."
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1216
+msgid "User not found."
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1223
+msgid "Instructor approved successfully!"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1244
+msgid "Instructor application rejected."
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1252
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1275
+msgid "Instructor Applications & Directory"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1283
+msgid "Pending Review"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1291
+msgid "Active Instructors"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1302
+msgid "Pending Applications Requiring Approval"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1306
+msgid "No pending instructor applications found. All applicants have been reviewed."
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1313
+msgid "Applicant"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1314
+#: includes/Admin/class-admin-menu.php:1359
+msgid "Email"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1315
+msgid "Registered"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1316
+msgid "Actions"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1331
+msgid "Approve"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1334
+msgid "Reject"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1347
+msgid "Active Certified Instructors"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1351
+msgid "No active instructors found."
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1358
+msgid "Instructor Name"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1360
+msgid "Authored Courses"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1361
+msgid "Member Since"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1362
+msgid "User Profile"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1376
+msgid "courses"
+msgstr ""
+
+#: includes/Admin/class-admin-menu.php:1380
+msgid "Edit User"
+msgstr ""
+
+#: includes/Admin/class-admin-settings.php:1162
+msgid "Save All Changes"
+msgstr ""
+
+#: includes/class-webtivus-lms-activator.php:47
+msgid "LMS Instructor"
+msgstr ""
+
+#: includes/class-webtivus-lms-activator.php:65
+msgid "LMS Student"
+msgstr ""
+
+#: includes/class-webtivus-lms-activator.php:91
+msgid "Courses"
+msgstr ""
+
+#: includes/class-webtivus-lms-activator.php:96
+msgid "Student Dashboard"
+msgstr ""
+
+#: includes/class-webtivus-lms-activator.php:101
+#: includes/Frontend/class-shortcodes.php:3504
+#: includes/Frontend/class-shortcodes.php:3612
+msgid "Instructor Dashboard"
+msgstr ""
+
+#: includes/class-webtivus-lms-activator.php:144
+msgid "Default Certificate of Completion"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:172
+#: includes/Frontend/class-shortcodes.php:2311
+#: includes/Frontend/class-shortcodes.php:2361
+#: includes/Frontend/class-shortcodes.php:2413
+#: includes/Frontend/class-shortcodes.php:2479
+#: includes/Frontend/class-shortcodes.php:2572
+#: includes/Frontend/class-shortcodes.php:2634
+#: includes/Frontend/class-shortcodes.php:2667
+msgid "Please log in."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:189
+#: includes/Frontend/class-shortcodes.php:3950
+msgid "Current password is required and must be correct to change your email or password."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:201
+#: includes/Frontend/class-shortcodes.php:3942
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:205
+#: includes/Frontend/class-shortcodes.php:3957
+msgid "This email is already in use by another account."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:212
+#: includes/Frontend/class-shortcodes.php:3861
+#: includes/Frontend/class-shortcodes.php:3970
+msgid "Password must be at least 6 characters."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:222
+msgid "✓ Profile updated successfully!"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:247
+msgid "Explore Our Masterclass Courses"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:248
+msgid "Level up your skills with project-driven courses, interactive live code sandboxes, proctored quizzes, and verified certificates."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:402
+msgid "Show Filters +"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:408
+msgid "Type to search courses..."
+msgstr ""
+
+#. translators: %d: number of courses found
+#: includes/Frontend/class-shortcodes.php:419
+#, php-format
+msgid "Showing %d results"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:425
+msgid "List View"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:428
+msgid "Grid View"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:436
+msgid "✨ Newest First"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:437
+msgid "🔤 Alphabetical (A-Z)"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:438
+msgid "💵 Price: Low to High"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:439
+msgid "💎 Price: High to Low"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:453
+msgid "Filters"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:454
+msgid "Reset All"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:460
+msgid "Category"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:480
+msgid "Instructor"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:500
+msgid "Price"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:505
+msgid "All Prices"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:511
+msgid "Free Only"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:517
+msgid "Paid Courses"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:535
+msgid "No Courses Found"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:536
+msgid "No published courses matched your query. Check back soon for new releases!"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:544
+msgid "No matching courses found"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:545
+msgid "We could not find any courses matching your search keyword or selected filters."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:547
+msgid "🔄 Reset All Filters"
+msgstr ""
+
+#. translators: %s: course last modified date
+#: includes/Frontend/class-shortcodes.php:735
+#, php-format
+msgid "Updated %s"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:869
+msgid "You are Signed In as an Instructor"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:870
+msgid "You do not have any enrolled student courses. Please manage your masterclasses, view student earnings, and request payouts from your Instructor Dashboard."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:872
+msgid "👨‍🏫 Go to Instructor Dashboard →"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:873
+msgid "📚 Browse All Courses"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:1101
+#: includes/Frontend/class-shortcodes.php:3720
+msgid "Email Address"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:1106
+msgid "Current Password (Required only to change email or password)"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:1111
+msgid "New Password (Leave blank to keep current password)"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2054
+msgid "Current Password (Required only to change email or password):"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2059
+msgid "New Password (Optional):"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2077
+msgid "📤 Submit Course for Review"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2078
+msgid "🚀 Save & Publish Course"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2096
+msgid "You do not have permission to create or edit courses."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2104
+msgid "Course Title is required."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2115
+msgid "💾 Course saved as private draft successfully."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2119
+msgid "🎉 Course submitted successfully! It is now pending admin review and will be published once approved."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2122
+msgid "🎉 Course updated and published live successfully!"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2122
+msgid "🚀 Awesome! Your course has been created and published live!"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2143
+#: includes/Frontend/class-shortcodes.php:2288
+msgid "Course not found."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2146
+msgid "You can only edit your own authored courses."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2178
+msgid "Section 1: Course Introduction & Overview"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2278
+msgid "Please log in to manage curriculum."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2283
+msgid "Invalid Course ID."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2293
+msgid "Access denied. You can only view curriculum of your own courses."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2318
+msgid "Both Course ID and Section Title are required."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2323
+#: includes/Frontend/class-shortcodes.php:2379
+#: includes/Frontend/class-shortcodes.php:2652
+#: includes/Frontend/class-shortcodes.php:2681
+msgid "Access denied."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2342
+msgid "Failed to create section in database."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2348
+msgid "Section created successfully!"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2366
+msgid "Invalid section ID."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2374
+msgid "Section not found."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2403
+msgid "Section and all lectures deleted successfully."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2427
+msgid "Lesson title is required."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2432
+#: includes/Frontend/class-shortcodes.php:2525
+#: includes/Frontend/class-shortcodes.php:2589
+msgid "Access denied on course."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2438
+msgid "Access denied on lesson."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2467
+msgid "Lesson saved successfully!"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2520
+msgid "Quiz title is required."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2531
+msgid "Access denied on quiz."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2560
+msgid "Quiz saved successfully!"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2584
+msgid "Assignment title is required."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2595
+msgid "Access denied on assignment."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2622
+msgid "Assignment saved successfully!"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2639
+msgid "Invalid item ID."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2644
+#: includes/Frontend/class-shortcodes.php:2673
+msgid "Item not found."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2657
+msgid "Item deleted successfully."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2719
+msgid "Invalid course."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2724
+#: includes/Frontend/class-shortcodes.php:2890
+#: includes/Frontend/class-shortcodes.php:3191
+#: includes/Frontend/class-shortcodes.php:3366
+msgid "Course not found or unavailable."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2768
+msgid "WooCommerce checkout is currently unavailable. Please select manual mobile banking or contact support."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2787
+msgid "Please provide both your sender phone number and Transaction ID (TrxID)."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2792
+msgid "Invalid or unpublished course."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2805
+msgid "This Transaction ID (TrxID) has already been submitted. Please check your dashboard or contact support."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2814
+#: includes/Frontend/class-shortcodes.php:3846
+msgid "Please provide a valid email address."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2820
+msgid "An account with this email address already exists. Please sign in to your account first before submitting payment."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2868
+msgid "✓ Your Transaction ID has been submitted successfully! Once verified, your course access will be unlocked."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2880
+msgid "Please sign in to proceed to checkout."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2885
+msgid "WooCommerce checkout is currently not available."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2896
+msgid "This course does not require paid checkout."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:2901
+msgid "Unable to prepare WooCommerce checkout product."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3186
+msgid "Security check failed. Please refresh the course page."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3196
+msgid "This course is a premium course and cannot be enrolled for free."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3284
+msgid "Order Number:"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3288
+msgid "Date:"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3292
+msgid "Payment Method:"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3296
+msgid "Total:"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3301
+msgid "Thank you! Your course purchase has been completed successfully."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3301
+msgid "You are now authenticated. Use the action buttons below to start your lessons, open your dashboard, or browse other courses."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3320
+msgid "✓ Course Access Unlocked & Active"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3320
+msgid "⏳ Processing Verification"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3324
+msgid "All lectures, practice materials, and certificate milestones are now unlocked and active. Choose an action below:"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3331
+msgid "Start Learning Now →"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3361
+#: includes/Modules/AiAssistant/class-ai-assistant.php:196
+msgid "Invalid course ID."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3474
+msgid "WooCommerce checkout is currently unavailable. Please use mobile banking or contact support."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3499
+msgid "Admin Panel"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3509
+msgid "My Account"
+msgstr ""
+
+#. translators: %s: user display name
+#: includes/Frontend/class-shortcodes.php:3516
+#, php-format
+msgid "Logged in as %s. Go to Dashboard"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3522
+msgid "Log out of your account"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3524
+msgid "Logout"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3533
+msgid "Login / Register"
+msgstr ""
+
+#. translators: %s: user display name
+#: includes/Frontend/class-shortcodes.php:3600
+#, php-format
+msgid "Welcome, %s!"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3609
+msgid "Go to LMS Admin Panel"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3613
+#: includes/Frontend/class-shortcodes.php:3622
+msgid "Student View"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3614
+#: includes/Frontend/class-shortcodes.php:3623
+#: includes/PostTypes/class-course-cpt.php:33
+msgid "All Courses"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3615
+#: includes/Frontend/class-shortcodes.php:3624
+#: includes/Frontend/class-shortcodes.php:3632
+msgid "Log Out"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3619
+msgid "Go to Instructor Dashboard"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3628
+msgid "Go to Student Dashboard"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3631
+msgid "Browse All Courses"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3640
+msgid "Webtivus Learning & Teaching Portal"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3641
+msgid "Sign In & Registration"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3642
+msgid "Access your enrolled courses or teach and manage student masterclasses."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3655
+msgid "Sign In"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3656
+msgid "Create Account"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3667
+msgid "Username or Email Address"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3673
+#: includes/Frontend/class-shortcodes.php:3731
+msgid "Password"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3674
+msgid "Forgot password?"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3681
+msgid "Remember me"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3685
+msgid "Sign In →"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3702
+msgid "Register as:"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3706
+msgid "Student (Learn)"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3709
+msgid "Instructor (Teach)"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3715
+msgid "Full Name"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3725
+msgid "Username (Optional)"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3727
+msgid "Leave blank to generate automatically from your email."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3732
+msgid "Minimum 6 characters"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3736
+msgid "Register as Instructor →"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3736
+msgid "Create Student Account →"
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3786
+msgid "Please enter your username/email and password."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3804
+msgid "Invalid username or password. Please try again."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3821
+msgid "🎉 Logged in successfully! Redirecting to your dashboard..."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3842
+msgid "Please fill in all required registration fields."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3850
+msgid "An account already exists with this email address. Please sign in instead."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3885
+msgid "🎉 Congratulations! Your student account has been created, and your Instructor application has been submitted for admin review."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3886
+msgid "🎉 Congratulations! Your student account has been created. Redirecting to your learning dashboard..."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3905
+msgid "You are already an LMS Certified Instructor."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3913
+msgid "🎉 Thank you! Your application to become an Instructor has been submitted successfully and is pending admin review."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3924
+msgid "Please sign in first."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3938
+msgid "Name and email are required."
+msgstr ""
+
+#: includes/Frontend/class-shortcodes.php:3980
+msgid "✓ Instructor profile updated successfully!"
+msgstr ""
+
+#: includes/Modules/AiAssistant/class-ai-assistant.php:118
+msgid "Please sign in to chat with the AI Tutor."
+msgstr ""
+
+#: includes/Modules/AiAssistant/class-ai-assistant.php:125
+msgid "Please ask a valid question."
+msgstr ""
+
+#: includes/Modules/AiAssistant/class-ai-assistant.php:129
+msgid "Invalid lesson specified."
+msgstr ""
+
+#: includes/Modules/AiAssistant/class-ai-assistant.php:134
+msgid "Lesson is not published or unavailable."
+msgstr ""
+
+#: includes/Modules/AiAssistant/class-ai-assistant.php:139
+msgid "You must be actively enrolled in this course to consult the AI Tutor."
+msgstr ""
+
+#: includes/Modules/AiAssistant/class-ai-assistant.php:146
+msgid "You are asking questions too fast. Please wait a minute before asking again."
+msgstr ""
+
+#: includes/Modules/AiAssistant/class-ai-assistant.php:171
+msgid "Google Gemini API key is not configured in Webtivus LMS Settings."
+msgstr ""
+
+#: includes/Modules/AiAssistant/class-ai-assistant.php:180
+msgid "AI Tutor is temporarily unavailable. Please try again shortly."
+msgstr ""
+
+#: includes/Modules/AiAssistant/class-ai-assistant.php:191
+#: includes/Modules/AiAssistant/class-ai-assistant.php:300
+msgid "Unauthorized"
+msgstr ""
+
+#: includes/Modules/AiAssistant/class-ai-assistant.php:201
+#: includes/Modules/AiAssistant/class-ai-assistant.php:310
+msgid "Permission denied."
+msgstr ""
+
+#: includes/Modules/AiAssistant/class-ai-assistant.php:206
+msgid "Please provide a course title first."
+msgstr ""
+
+#: includes/Modules/AiAssistant/class-ai-assistant.php:212
+msgid "AI curriculum generation failed. Please check your Gemini API key."
+msgstr ""
+
+#: includes/Modules/AiAssistant/class-ai-assistant.php:270
+msgid "Curriculum generated successfully!"
+msgstr ""
+
+#: includes/Modules/AiAssistant/class-ai-assistant.php:305
+msgid "Invalid quiz ID."
+msgstr ""
+
+#: includes/Modules/AiAssistant/class-ai-assistant.php:357
+msgid "AI Quiz generation failed. Please verify your Gemini API key."
+msgstr ""
+
+#: includes/Modules/CourseBuilder/class-course-builder.php:55
+msgid "Course Curriculum"
+msgstr ""
+
+#: includes/Modules/CourseBuilder/class-course-builder.php:88
+msgid "Additional Lectures & Assessments"
+msgstr ""
+
+#: includes/Modules/CoursePlayer/class-course-player.php:280
+msgid "Invalid lesson or course"
+msgstr ""
+
+#: includes/Modules/CoursePlayer/class-course-player.php:285
+#: includes/Modules/CoursePlayer/class-course-player.php:444
+msgid "You are not enrolled in this course."
+msgstr ""
+
+#: includes/Modules/CoursePlayer/class-course-player.php:291
+msgid "Invalid or unpublished lesson."
+msgstr ""
+
+#: includes/Modules/CoursePlayer/class-course-player.php:305
+msgid "This lesson does not belong to the specified course."
+msgstr ""
+
+#: includes/Modules/CoursePlayer/class-course-player.php:439
+msgid "Please provide your assignment submission details or project link."
+msgstr ""
+
+#: includes/Modules/CoursePlayer/class-course-player.php:450
+msgid "Invalid or unpublished assignment."
+msgstr ""
+
+#: includes/Modules/CoursePlayer/class-course-player.php:464
+msgid "This assignment does not belong to the specified course."
+msgstr ""
+
+#: includes/Modules/QuizEngine/class-quiz-engine.php:229
+msgid "Time limit expired. This quiz attempt has been marked as expired."
+msgstr ""
+
+#: includes/PostTypes/class-assignment-cpt.php:18
+msgctxt "Post type general name"
+msgid "Assignments"
+msgstr ""
+
+#: includes/PostTypes/class-assignment-cpt.php:19
+msgctxt "Post type singular name"
+msgid "Assignment"
+msgstr ""
+
+#: includes/PostTypes/class-assignment-cpt.php:20
+#: includes/PostTypes/class-assignment-cpt.php:21
+msgid "Add New Assignment"
+msgstr ""
+
+#: includes/PostTypes/class-assignment-cpt.php:22
+msgid "Edit Assignment"
+msgstr ""
+
+#: includes/PostTypes/class-assignment-cpt.php:23
+msgid "All Assignments"
+msgstr ""
+
+#: includes/PostTypes/class-assignment-cpt.php:49
+msgid "📋 Assignment Settings & Criteria"
+msgstr ""
+
+#: includes/PostTypes/class-assignment-cpt.php:58
+#: includes/PostTypes/class-lesson-cpt.php:58
+#: includes/PostTypes/class-quiz-cpt.php:67
+msgid "📚 Assign to Course & Topic"
+msgstr ""
+
+#: includes/PostTypes/class-certificate-cpt.php:18
+msgctxt "Post type general name"
+msgid "Certificates"
+msgstr ""
+
+#: includes/PostTypes/class-certificate-cpt.php:19
+msgctxt "Post type singular name"
+msgid "Certificate Template"
+msgstr ""
+
+#: includes/PostTypes/class-certificate-cpt.php:20
+msgid "Add Certificate Template"
+msgstr ""
+
+#: includes/PostTypes/class-certificate-cpt.php:21
+msgid "Add New Certificate Template"
+msgstr ""
+
+#: includes/PostTypes/class-certificate-cpt.php:22
+msgid "Edit Certificate Template"
+msgstr ""
+
+#: includes/PostTypes/class-certificate-cpt.php:23
+msgid "Certificate Templates"
+msgstr ""
+
+#: includes/PostTypes/class-certificate-cpt.php:48
+msgid "🎨 Certificate Layout & Dynamic Tokens"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:24
+msgctxt "Post type general name"
+msgid "Courses"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:25
+msgctxt "Post type singular name"
+msgid "Course"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:26
+msgctxt "Admin Menu text"
+msgid "Webtivus LMS"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:27
+msgctxt "Add New on Toolbar"
+msgid "Course"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:28
+#: includes/PostTypes/class-course-cpt.php:29
+msgid "Add New Course"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:30
+msgid "New Course"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:31
+msgid "Edit Course"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:32
+msgid "View Course"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:34
+msgid "Search Courses"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:35
+msgid "Parent Courses:"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:36
+msgid "No courses found."
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:37
+msgid "No courses found in Trash."
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:74
+msgid "Course Categories"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:75
+msgid "Course Category"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:92
+msgid "Course Levels"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:93
+msgid "Course Level"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:109
+msgid "🎓 Webtivus Course Settings & Configuration"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:118
+msgid "📚 Course Curriculum Builder (Topics & Lessons)"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:179
+msgid "Enable Certificate of Completion for this course"
+msgstr ""
+
+#: includes/PostTypes/class-course-cpt.php:181
+msgid "When enabled, students who complete 100% of this course earn a verifiable certificate."
+msgstr ""
+
+#: includes/PostTypes/class-lesson-cpt.php:18
+msgctxt "Post type general name"
+msgid "Lessons"
+msgstr ""
+
+#: includes/PostTypes/class-lesson-cpt.php:19
+msgctxt "Post type singular name"
+msgid "Lesson"
+msgstr ""
+
+#: includes/PostTypes/class-lesson-cpt.php:20
+#: includes/PostTypes/class-lesson-cpt.php:21
+msgid "Add New Lesson"
+msgstr ""
+
+#: includes/PostTypes/class-lesson-cpt.php:22
+msgid "Edit Lesson"
+msgstr ""
+
+#: includes/PostTypes/class-lesson-cpt.php:23
+msgid "All Lessons"
+msgstr ""
+
+#: includes/PostTypes/class-lesson-cpt.php:49
+msgid "🎬 Lesson Media, Sandbox & Resources"
+msgstr ""
+
+#: includes/PostTypes/class-quiz-cpt.php:18
+msgctxt "Post type general name"
+msgid "Quizzes"
+msgstr ""
+
+#: includes/PostTypes/class-quiz-cpt.php:19
+msgctxt "Post type singular name"
+msgid "Quiz"
+msgstr ""
+
+#: includes/PostTypes/class-quiz-cpt.php:20
+#: includes/PostTypes/class-quiz-cpt.php:21
+msgid "Add New Quiz"
+msgstr ""
+
+#: includes/PostTypes/class-quiz-cpt.php:22
+msgid "Edit Quiz"
+msgstr ""
+
+#: includes/PostTypes/class-quiz-cpt.php:23
+msgid "All Quizzes"
+msgstr ""
+
+#: includes/PostTypes/class-quiz-cpt.php:49
+msgid "⚙️ Quiz Settings & Anti-Cheat Proctoring"
+msgstr ""
+
+#: includes/PostTypes/class-quiz-cpt.php:58
+msgid "❓ Quiz Questions Builder (10+ Question Types & AI Generator)"
+msgstr ""
+
+#: templates/single-course.php:129
+msgid "enrolled student"
+msgid_plural "enrolled students"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/single-course.php:318
+msgid "Course Instructor &amp; Content Creator"
+msgstr ""
+
+#: templates/single-course.php:320
+msgid "Course Author"
+msgstr ""
+
+#: templates/single-course.php:389
+msgid "Continue Learning →"
+msgstr ""
+
+#: templates/single-course.php:407
+msgid "Enroll for Free →"
+msgstr ""
+
+#: templates/single-course.php:415
+msgid "Sign In to Enroll Free →"
+msgstr ""
+
+#: templates/single-course.php:429
+msgid "Instant Access"
+msgstr ""
+
+#: templates/single-course.php:429
+msgid "Full Lifetime Access"
+msgstr ""
+
+#: templates/single-course.php:431
+msgid "Lifetime Access"
+msgstr ""
+
+#: templates/single-course.php:433
+msgid "Certificate Track Active"
+msgstr ""
+
+#: templates/single-course.php:440
+msgid "This course includes:"
+msgstr ""
+
+#: templates/single-course.php:445
+msgid "on-demand content"
+msgstr ""
+
+#: templates/single-course.php:450
+msgid "Access on Mobile and Desktop"
+msgstr ""
+
+#: templates/single-course.php:454
+msgid "Downloadable resources & sandbox exercises"
+msgstr ""
+
+#: templates/single-course.php:458
+msgid "In-Player AI Learning Assistant"
+msgstr ""
+
+#: templates/single-course.php:463
+msgid "Certificate of Completion"
+msgstr ""
+
+#: templates/single-course.php:468
+msgid "Full lifetime access"
+msgstr ""

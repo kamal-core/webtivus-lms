@@ -34,7 +34,7 @@ $is_enrolled      = Webtivus_LMS_Course_Player::is_user_enrolled( $course_id );
 $enrolment_status = Webtivus_LMS_Course_Player::get_user_enrolment_status( $course_id );
 $is_pending       = ( 'pending' === $enrolment_status );
 $progress         = $is_enrolled ? Webtivus_LMS_Course_Player::get_course_progress( $course_id ) : 0;
-$thumb            = get_the_post_thumbnail_url( $course_id, 'large' ) ?: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200';
+$thumb            = get_the_post_thumbnail_url( $course_id, 'large' ) ?: WEBTIVUS_LMS_URL . 'assets/images/course-placeholder.png';
 
 // Calculate discount percentage
 $discount_percent = 0;
