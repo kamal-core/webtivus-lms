@@ -45,6 +45,10 @@ class Webtivus_LMS_Admin_Settings {
 		return min( 10.0, max( 0.1, $speed ) );
 	}
 
+	public static function sanitize_checkbox_yes_no( $val ) {
+		return ( 'yes' === $val ) ? 'yes' : 'no';
+	}
+
 	public static function register_settings() {
 		// General Monetization & Commission
 		register_setting( 'webtivus_settings_group', 'webtivus_currency_symbol', array( 'sanitize_callback' => 'sanitize_text_field' ) );
@@ -104,6 +108,17 @@ class Webtivus_LMS_Admin_Settings {
 		register_setting( 'webtivus_settings_group', 'webtivus_single_show_learning_outcomes', array( 'sanitize_callback' => 'sanitize_text_field' ) );
 		register_setting( 'webtivus_settings_group', 'webtivus_single_show_curriculum', array( 'sanitize_callback' => 'sanitize_text_field' ) );
 		register_setting( 'webtivus_settings_group', 'webtivus_single_show_features', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+
+		// Data Management & Uninstall
+		register_setting(
+			'webtivus_settings_group',
+			'webtivus_delete_data_on_uninstall',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => array( __CLASS__, 'sanitize_checkbox_yes_no' ),
+				'default'           => 'no',
+			)
+		);
 	}
 
 	public static function hex_to_rgb( $hex ) {
@@ -645,7 +660,7 @@ class Webtivus_LMS_Admin_Settings {
 					💵 Monetization
 				</button>
 				<button type="button" class="webtivus-admin-tab-btn" data-tab="tab-security" style="padding:10px 18px; border:none; background:transparent; font-size:14px; font-weight:600; color:#64748b; cursor:pointer;">
-					🛡️ Anti-Piracy & AI
+					🛡️ Anti-Piracy, AI & Data
 				</button>
 			</div>
 
@@ -1152,6 +1167,24 @@ class Webtivus_LMS_Admin_Settings {
 								<td>
 									<input type="password" name="webtivus_gemini_api_key" value="<?php echo esc_attr( get_option( 'webtivus_gemini_api_key' ) ); ?>" class="regular-text">
 									<p class="description">Used for AI Course Outline generation, In-Player AI Tutor, and AI Quiz generator.</p>
+								</td>
+							</tr>
+						</table>
+					</div>
+
+					<div class="webtivus-settings-card" style="margin-top:20px;">
+						<h2><?php esc_html_e( '🗑️ Data Management & Uninstall', 'webtivus-lms' ); ?></h2>
+						<table class="form-table">
+							<tr>
+								<th scope="row">
+									<label for="webtivus_delete_data_on_uninstall"><?php esc_html_e( 'Delete all data on uninstall', 'webtivus-lms' ); ?></label>
+								</th>
+								<td>
+									<label style="font-weight: 600; font-size: 14px; cursor: pointer;">
+										<input type="checkbox" name="webtivus_delete_data_on_uninstall" id="webtivus_delete_data_on_uninstall" value="yes" <?php checked( get_option( 'webtivus_delete_data_on_uninstall', 'no' ), 'yes' ); ?>>
+										<?php esc_html_e( 'Remove all Webtivus LMS courses, lessons, quizzes, enrolments, custom database tables, and plugin settings when the plugin is deleted.', 'webtivus-lms' ); ?>
+									</label>
+									<p class="description"><?php esc_html_e( 'Off by default to preserve your courses and student records. Enable only if you want a full cleanup when deleting the plugin.', 'webtivus-lms' ); ?></p>
 								</td>
 							</tr>
 						</table>

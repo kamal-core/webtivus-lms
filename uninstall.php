@@ -13,6 +13,10 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
  * Perform complete cleanup upon plugin uninstall.
  */
 function webtivus_uninstall_plugin() {
+	if ( 'yes' !== get_option( 'webtivus_delete_data_on_uninstall', 'no' ) ) {
+		return;
+	}
+
 	global $wpdb;
 
 	// 1. Drop all 10 LMS custom tables
