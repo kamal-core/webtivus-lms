@@ -376,7 +376,7 @@ class Webtivus_LMS_Shortcodes {
 									<div class="h-showcase-item">
 										<div class="h-item-icon">📜</div>
 										<div class="h-item-text">
-											<strong>Verifiable QR Certificates</strong>
+											<strong>Verifiable Certificates</strong>
 											<span>Industry recognized completion badges</span>
 										</div>
 									</div>

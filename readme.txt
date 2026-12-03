@@ -26,7 +26,7 @@ Unlike traditional, bloated LMS plugins, Webtivus LMS delivers a modern, high-sp
   * **Automated WooCommerce Checkout:** Automatic virtual product sync and instant access delivery on payment completion.
 * **Advanced Quiz & Examination Engine:** Timed examinations, passing thresholds, instant results, and tab-switch anti-cheat monitoring.
 * **Modern Assignment Submissions:** File uploads, GitHub/live links, and instructor grading with feedback.
-* **Verifiable QR Certificates:** Automatically generated tamper-evident completion certificates with public verification URLs.
+* **Verifiable Certificates:** Automatically generated tamper-evident completion certificates with public verification URLs.
 * **Design & Branding Customizer:** Control theme colors, typography, hero banners, and shortcodes directly from the WordPress admin.
 
 == External Services ==

@@ -108,7 +108,6 @@ if ( 'paid' === $price_type && $wc_enabled && 'offline_only' !== $payment_mode )
 				<div class="webtivus-hero-main-content">
 					<div class="webtivus-hero-pill-row">
 						<span class="webtivus-hero-badge-cat">💻 <?php echo esc_html( $cat_name ); ?></span>
-						<span class="webtivus-badge-bestseller">⭐ Bestseller</span>
 						<span class="webtivus-badge-level">📊 <?php echo esc_html( $level_name ); ?></span>
 					</div>
 
