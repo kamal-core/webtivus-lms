@@ -13,6 +13,94 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Webtivus_LMS_Shortcodes {
 
+	/**
+	 * Resolve Student Login page permalink, falling back to wp_login_url().
+	 *
+	 * @param string $redirect_to Optional redirect target after login.
+	 * @return string
+	 */
+	public static function get_student_login_url( $redirect_to = '' ) {
+		$login_page_id = absint( get_option( 'webtivus_student_login_page_id' ) );
+		$permalink     = $login_page_id ? get_permalink( $login_page_id ) : '';
+		if ( $permalink ) {
+			return ! empty( $redirect_to ) ? add_query_arg( 'redirect_to', $redirect_to, $permalink ) : $permalink;
+		}
+		return wp_login_url( $redirect_to );
+	}
+
+	/**
+	 * Allowed HTML tags and attributes for rendering the course catalog via wp_kses().
+	 *
+	 * @return array
+	 */
+	public static function get_catalog_allowed_html() {
+		$allowed = wp_kses_allowed_html( 'post' );
+
+		$allowed['div']['data-title']      = true;
+		$allowed['div']['data-category']   = true;
+		$allowed['div']['data-instructor'] = true;
+		$allowed['div']['data-price-type'] = true;
+		$allowed['div']['data-price']      = true;
+		$allowed['div']['data-date']       = true;
+
+		$allowed['button']['type']          = true;
+		$allowed['button']['data-view']     = true;
+		$allowed['button']['aria-expanded'] = true;
+		$allowed['button']['title']         = true;
+
+		$allowed['img']['loading'] = true;
+
+		$allowed['input'] = array(
+			'type'         => true,
+			'id'           => true,
+			'class'        => true,
+			'name'         => true,
+			'value'        => true,
+			'placeholder'  => true,
+			'autocomplete' => true,
+			'checked'      => true,
+		);
+
+		$allowed['select'] = array(
+			'id'    => true,
+			'class' => true,
+			'name'  => true,
+		);
+
+		$allowed['option'] = array(
+			'value'    => true,
+			'selected' => true,
+		);
+
+		$allowed['svg'] = array(
+			'width'           => true,
+			'height'          => true,
+			'viewbox'         => true,
+			'fill'            => true,
+			'stroke'          => true,
+			'stroke-width'    => true,
+			'stroke-linecap'  => true,
+			'class'           => true,
+			'aria-hidden'     => true,
+		);
+
+		$allowed['line'] = array(
+			'x1' => true,
+			'y1' => true,
+			'x2' => true,
+			'y2' => true,
+		);
+
+		$allowed['rect'] = array(
+			'x'      => true,
+			'y'      => true,
+			'width'  => true,
+			'height' => true,
+		);
+
+		return $allowed;
+	}
+
 	public static function init() {
 		add_shortcode( 'webtivus_courses', array( __CLASS__, 'render_courses_catalog' ) );
 		add_shortcode( 'webtivus_featured_courses', array( __CLASS__, 'render_featured_courses' ) );
@@ -415,8 +503,14 @@ class Webtivus_LMS_Shortcodes {
 						<div class="toolbar-right-group">
 							<span id="webtivus-results-count" class="webtivus-results-count">
 								<?php
-								/* translators: %d: number of courses found */
-								echo esc_html( sprintf( __( 'Showing %d results', 'webtivus-lms' ), absint( $courses->found_posts ) ) );
+								$found_count = absint( $courses->found_posts );
+								echo esc_html(
+									sprintf(
+										/* translators: %d: number of courses found */
+										_n( 'Showing %d result', 'Showing %d results', $found_count, 'webtivus-lms' ),
+										$found_count
+									)
+								);
 								?>
 							</span>
 
@@ -1132,7 +1226,7 @@ class Webtivus_LMS_Shortcodes {
 		$dashboard_url = get_permalink() ?: home_url( '/instructor-dashboard/' );
 
 		if ( ! is_user_logged_in() ) {
-			$login_url = get_permalink( get_option( 'webtivus_student_login_page_id', 179 ) ) ?: wp_login_url( $dashboard_url );
+			$login_url = self::get_student_login_url( $dashboard_url );
 			return '
 			<div class="webtivus-student-dash-wrap webtivus-instructor-dash-wrap" style="text-align:center; padding:60px 20px;">
 				<div style="font-size:48px; margin-bottom:15px;">👨‍🏫</div>
@@ -3197,9 +3291,7 @@ class Webtivus_LMS_Shortcodes {
 			}
 
 			if ( ! is_user_logged_in() ) {
-				$login_page_id = get_option( 'webtivus_student_login_page_id' );
-				$login_url     = $login_page_id ? get_permalink( $login_page_id ) : home_url( '/student-login/' );
-				wp_safe_redirect( add_query_arg( 'redirect_to', get_permalink( $course_id ), $login_url ) );
+				wp_safe_redirect( self::get_student_login_url( get_permalink( $course_id ) ) );
 				exit;
 			}
 
@@ -3483,9 +3575,8 @@ class Webtivus_LMS_Shortcodes {
 	 * Shortcode: [webtivus_header_auth]
 	 */
 	public static function render_header_auth() {
-		$student_login_page_id = get_option( 'webtivus_student_login_page_id' );
-		$student_login_url     = $student_login_page_id ? get_permalink( $student_login_page_id ) : home_url( '/student-login/' );
-		$logout_url            = wp_logout_url( home_url( '/' ) );
+		$student_login_url = self::get_student_login_url();
+		$logout_url        = wp_logout_url( home_url( '/' ) );
 
 		ob_start();
 		if ( is_user_logged_in() ) {

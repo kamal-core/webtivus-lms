@@ -536,10 +536,11 @@ jQuery(document).ready(function($) {
 
 		$('#webtivus-courses-grid .webtivus-course-card').each(function() {
 			var $card = $(this);
-			var title = $card.data('title') || '';
-			var cardCats = $card.data('category') || '';
-			var cardInst = ($card.data('instructor') || '').toLowerCase();
-			var cardPriceType = $card.data('price-type') || 'free';
+			var title = String($card.data('title') || '').toLowerCase();
+			var cardCats = String($card.data('category') || '').toLowerCase();
+			var cardCatList = cardCats ? cardCats.split(/\s+/) : [];
+			var cardInst = String($card.data('instructor') || '').toLowerCase();
+			var cardPriceType = String($card.data('price-type') || 'free');
 			var cardText = $card.text().toLowerCase();
 
 			// 1. Search term
@@ -553,7 +554,7 @@ jQuery(document).ready(function($) {
 			if (checkedCats.length > 0) {
 				matchesCategory = false;
 				for (var i = 0; i < checkedCats.length; i++) {
-					if (cardCats.indexOf(checkedCats[i]) !== -1) {
+					if ($.inArray(checkedCats[i], cardCatList) !== -1) {
 						matchesCategory = true;
 						break;
 					}
@@ -565,7 +566,7 @@ jQuery(document).ready(function($) {
 			if (checkedInsts.length > 0) {
 				matchesInstructor = false;
 				for (var j = 0; j < checkedInsts.length; j++) {
-					if (cardInst.indexOf(checkedInsts[j]) !== -1) {
+					if (cardInst === checkedInsts[j] || cardInst.indexOf(checkedInsts[j]) !== -1) {
 						matchesInstructor = true;
 						break;
 					}
@@ -581,10 +582,10 @@ jQuery(document).ready(function($) {
 			}
 
 			if (matchesSearch && matchesCategory && matchesInstructor && matchesPrice) {
-				$card.show();
+				$card.removeClass('webtivus-card-hidden').show();
 				visibleCount++;
 			} else {
-				$card.hide();
+				$card.addClass('webtivus-card-hidden').hide();
 			}
 		});
 
@@ -637,14 +638,14 @@ jQuery(document).ready(function($) {
 			var $b = $(b);
 
 			if (sortBy === 'price-low') {
-				return parseFloat($a.data('price')) - parseFloat($b.data('price'));
+				return (parseFloat($a.data('price')) || 0) - (parseFloat($b.data('price')) || 0);
 			} else if (sortBy === 'price-high') {
-				return parseFloat($b.data('price')) - parseFloat($a.data('price'));
+				return (parseFloat($b.data('price')) || 0) - (parseFloat($a.data('price')) || 0);
 			} else if (sortBy === 'title') {
-				return ($a.data('title') || '').localeCompare($b.data('title') || '');
+				return String($a.data('title') || '').localeCompare(String($b.data('title') || ''));
 			} else {
 				// Newest (date DESC)
-				return parseFloat($b.data('date')) - parseFloat($a.data('date'));
+				return (parseFloat($b.data('date')) || 0) - (parseFloat($a.data('date')) || 0);
 			}
 		});
 

@@ -85,7 +85,7 @@ class Webtivus_LMS_Activator {
 	/**
 	 * Automatically create standard LMS pages with shortcodes if not already existing.
 	 */
-	private static function create_default_pages() {
+	public static function create_default_pages() {
 		$pages = array(
 			'webtivus_courses_page_id' => array(
 				'title'   => __( 'Courses', 'webtivus-lms' ),
@@ -102,25 +102,61 @@ class Webtivus_LMS_Activator {
 				'content' => '[webtivus_instructor_dashboard]',
 				'slug'    => 'instructor-dashboard',
 			),
+			'webtivus_student_login_page_id' => array(
+				'title'   => __( 'Student Login', 'webtivus-lms' ),
+				'content' => '[webtivus_student_auth]',
+				'slug'    => 'student-login',
+			),
 		);
 
 		foreach ( $pages as $opt_key => $page_data ) {
-			$existing_page_id = get_option( $opt_key );
-			if ( ! $existing_page_id || ! get_post( $existing_page_id ) ) {
-				$new_page_id = wp_insert_post(
-					array(
-						'post_title'     => $page_data['title'],
-						'post_name'      => $page_data['slug'],
-						'post_content'   => $page_data['content'],
-						'post_status'    => 'publish',
-						'post_type'      => 'page',
-						'comment_status' => 'closed',
-					)
-				);
-				if ( ! is_wp_error( $new_page_id ) ) {
-					update_option( $opt_key, $new_page_id );
-				}
-			}
+			self::ensure_page( $opt_key, $page_data['title'], $page_data['content'], $page_data['slug'] );
+		}
+	}
+
+	/**
+	 * Ensure the Student Login page exists when its option is empty or missing.
+	 */
+	public static function ensure_student_login_page() {
+		$opt_val = get_option( 'webtivus_student_login_page_id' );
+		if ( ! empty( $opt_val ) && get_post( absint( $opt_val ) ) && 'trash' !== get_post_status( absint( $opt_val ) ) ) {
+			return;
+		}
+		self::ensure_page(
+			'webtivus_student_login_page_id',
+			__( 'Student Login', 'webtivus-lms' ),
+			'[webtivus_student_auth]',
+			'student-login'
+		);
+	}
+
+	/**
+	 * Create or link a single default LMS page if its option is empty or invalid.
+	 */
+	private static function ensure_page( $opt_key, $title, $content, $slug ) {
+		$existing_page_id = absint( get_option( $opt_key ) );
+		if ( $existing_page_id && get_post( $existing_page_id ) && 'trash' !== get_post_status( $existing_page_id ) ) {
+			return;
+		}
+
+		$by_path = get_page_by_path( $slug );
+		if ( $by_path && 'trash' !== $by_path->post_status ) {
+			update_option( $opt_key, $by_path->ID );
+			return;
+		}
+
+		$new_page_id = wp_insert_post(
+			array(
+				'post_title'     => $title,
+				'post_name'      => $slug,
+				'post_content'   => $content,
+				'post_status'    => 'publish',
+				'post_type'      => 'page',
+				'comment_status' => 'closed',
+			)
+		);
+		if ( ! is_wp_error( $new_page_id ) && $new_page_id > 0 ) {
+			update_option( $opt_key, $new_page_id );
 		}
 	}
 

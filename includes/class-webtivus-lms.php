@@ -51,6 +51,7 @@ class Webtivus_LMS {
 		add_action( 'init', array( 'Webtivus_LMS_Assignment_CPT', 'register' ) );
 		add_action( 'init', array( 'Webtivus_LMS_Certificate_CPT', 'register' ) );
 		add_action( 'init', array( 'Webtivus_LMS_Activator', 'create_default_certificate_template' ), 20 );
+		add_action( 'init', array( 'Webtivus_LMS_Activator', 'ensure_student_login_page' ), 20 );
 
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
 	}

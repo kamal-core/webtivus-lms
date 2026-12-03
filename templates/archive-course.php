@@ -28,16 +28,17 @@ if ( is_tax( 'course_level' ) ) {
 }
 ?>
 
-<div class="webtivus-archive-page-wrap elementor-element e-con-boxed e-con e-parent" style="padding: 30px 0; min-height: 70vh;">
+<div class="webtivus-archive-page-wrap elementor-element e-con-boxed e-con e-parent" style="padding: 30px 0 96px; min-height: 70vh;">
 	<div class="e-con-inner">
 		<?php
-		echo wp_kses_post(
+		echo wp_kses(
 			Webtivus_LMS_Shortcodes::render_courses_catalog(
 				array(
 					'category' => $webtivus_current_cat,
 					'level'    => $webtivus_current_lvl,
 				)
-			)
+			),
+			Webtivus_LMS_Shortcodes::get_catalog_allowed_html()
 		);
 		?>
 	</div>

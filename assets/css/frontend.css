@@ -67,7 +67,7 @@
 	width: 100% !important;
 	max-width: 100% !important;
 	margin: 0 !important;
-	padding: 0 0 40px !important;
+	padding: 0 0 90px !important;
 	box-sizing: border-box !important;
 }
 
@@ -779,6 +779,10 @@
 	display: grid;
 	gap: 28px;
 	margin-bottom: 40px;
+}
+
+.webtivus-courses-grid .webtivus-course-card.webtivus-card-hidden {
+	display: none !important;
 }
 
 .webtivus-courses-grid.cols-2 {

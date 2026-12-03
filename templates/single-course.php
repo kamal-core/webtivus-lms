@@ -406,9 +406,7 @@ if ( 'paid' === $price_type && $wc_enabled && 'offline_only' !== $payment_mode )
 											<?php esc_html_e( 'Enroll for Free →', 'webtivus-lms' ); ?>
 										</a>
 									<?php else : 
-										$login_page_id      = get_option( 'webtivus_student_login_page_id' );
-										$login_url          = $login_page_id ? get_permalink( $login_page_id ) : home_url( '/student-login/' );
-										$redirect_login_url = add_query_arg( 'redirect_to', get_permalink( $course_id ), $login_url );
+										$redirect_login_url = Webtivus_LMS_Shortcodes::get_student_login_url( get_permalink( $course_id ) );
 									?>
 										<a href="<?php echo esc_url( $redirect_login_url ); ?>" class="webtivus-btn-cta-main" id="btn-free-enroll-login">
 											<?php esc_html_e( 'Sign In to Enroll Free →', 'webtivus-lms' ); ?>
