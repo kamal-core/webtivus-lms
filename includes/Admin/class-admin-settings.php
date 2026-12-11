@@ -13,8 +13,6 @@ class Webtivus_LMS_Admin_Settings {
 
 	public static function init() {
 		add_action( 'admin_init', array( __CLASS__, 'register_settings' ) );
-		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_dynamic_font' ) );
-		add_action( 'wp_head', array( __CLASS__, 'output_dynamic_colors_css' ), 99 );
 	}
 
 	public static function enqueue_dynamic_font() {
@@ -137,458 +135,43 @@ class Webtivus_LMS_Admin_Settings {
 		return "$r, $g, $b";
 	}
 
-	public static function output_dynamic_colors_css() {
-		$primary       = get_option( 'webtivus_primary_color', '#10b981' );
-		$primary_hover = get_option( 'webtivus_primary_hover_color', '#059669' );
-		$accent        = get_option( 'webtivus_accent_color', '#34d399' );
-		$dark_bg       = get_option( 'webtivus_player_dark_bg', '#0b0f19' );
-		$hero_start    = get_option( 'webtivus_hero_bg_start', '#0b1120' );
-		$hero_end      = get_option( 'webtivus_hero_bg_end', '#1e293b' );
-		$font_family   = get_option( 'webtivus_font_family', 'system' );
-		$card_radius   = get_option( 'webtivus_card_border_radius', '16px' );
-		$primary_rgb   = self::hex_to_rgb( $primary );
+	/**
+	 * Return dynamic CSS custom properties for frontend branding.
+	 *
+	 * @return string
+	 */
+	public static function get_dynamic_colors_css() {
+		$primary       = sanitize_hex_color( get_option( 'webtivus_primary_color', '#10b981' ) ) ?: '#10b981';
+		$primary_hover = sanitize_hex_color( get_option( 'webtivus_primary_hover_color', '#059669' ) ) ?: '#059669';
+		$accent        = sanitize_hex_color( get_option( 'webtivus_accent_color', '#34d399' ) ) ?: '#34d399';
+		$dark_bg       = sanitize_hex_color( get_option( 'webtivus_player_dark_bg', '#0b0f19' ) ) ?: '#0b0f19';
+		$hero_start    = sanitize_hex_color( get_option( 'webtivus_hero_bg_start', '#0b1120' ) ) ?: '#0b1120';
+		$hero_end      = sanitize_hex_color( get_option( 'webtivus_hero_bg_end', '#1e293b' ) ) ?: '#1e293b';
+		$font_family   = sanitize_text_field( get_option( 'webtivus_font_family', 'system' ) );
+		$card_radius   = preg_replace( '/[^a-zA-Z0-9.%-]/', '', (string) get_option( 'webtivus_card_border_radius', '16px' ) );
+		if ( '' === $card_radius ) {
+			$card_radius = '16px';
+		}
+		$primary_rgb = self::hex_to_rgb( $primary );
 
 		$font_stack = ( 'system' === $font_family || empty( $font_family ) )
 			? '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
-			: "'" . esc_attr( $font_family ) . "', -apple-system, BlinkMacSystemFont, sans-serif";
-		?>
-		<style id="webtivus-dynamic-branding">
-			:root {
-				--webtivus-primary: <?php echo esc_attr( $primary ); ?>;
-				--webtivus-primary-hover: <?php echo esc_attr( $primary_hover ); ?>;
-				--webtivus-accent: <?php echo esc_attr( $accent ); ?>;
-				--webtivus-dark-bg: <?php echo esc_attr( $dark_bg ); ?>;
-				--webtivus-hero-start: <?php echo esc_attr( $hero_start ); ?>;
-				--webtivus-hero-end: <?php echo esc_attr( $hero_end ); ?>;
-				--webtivus-card-radius: <?php echo esc_attr( $card_radius ); ?>;
-				--webtivus-primary-rgb: <?php echo esc_attr( $primary_rgb ); ?>;
-				--webtivus-font-family: <?php echo esc_html( $font_stack ); ?>;
-			}
+			: "'" . preg_replace( "/[^a-zA-Z0-9\s-]/", '', $font_family ) . "', -apple-system, BlinkMacSystemFont, sans-serif";
 
-			/* Global Typography */
-			.webtivus-catalog-wrap,
-			.webtivus-course-card,
-			.webtivus-single-card-embed,
-			.webtivus-course-landing,
-			.webtivus-player-app,
-			.webtivus-student-dash-wrap,
-			.webtivus-instructor-dash-wrap {
-				font-family: var(--webtivus-font-family) !important;
-			}
-
-			/* Hero Banner Dynamic Background & Styling */
-			.webtivus-catalog-hero {
-				background: linear-gradient(135deg, var(--webtivus-hero-start) 0%, #0f172a 50%, var(--webtivus-hero-end) 100%) !important;
-			}
-			.webtivus-hero-badge {
-				color: var(--webtivus-accent) !important;
-				border-color: rgba(var(--webtivus-primary-rgb), 0.35) !important;
-				background: rgba(var(--webtivus-primary-rgb), 0.15) !important;
-			}
-			.h-stat-pill strong {
-				color: var(--webtivus-accent) !important;
-			}
-
-			/* Category Pills: Full theme button reset & clean branding */
-			button.webtivus-cat-pill,
-			.webtivus-cat-pill {
-				background: #ffffff !important;
-				color: #475569 !important;
-				border: 1.5px solid #e2e8f0 !important;
-				box-shadow: 0 1px 2px rgba(0,0,0,0.03) !important;
-				outline: none !important;
-			}
-			button.webtivus-cat-pill:hover,
-			.webtivus-cat-pill:hover {
-				background: #f8fafc !important;
-				color: #0f172a !important;
-				border-color: var(--webtivus-primary) !important;
-			}
-			button.webtivus-cat-pill.active,
-			.webtivus-cat-pill.active {
-				background: var(--webtivus-primary) !important;
-				color: #ffffff !important;
-				border-color: var(--webtivus-primary) !important;
-				box-shadow: 0 4px 14px rgba(var(--webtivus-primary-rgb), 0.35) !important;
-			}
-
-			/* Theme / Hello Elementor Button Reset (#c36 leak prevention) */
-			.webtivus-course-landing button,
-			.webtivus-course-landing [type="button"],
-			.webtivus-course-landing [type="submit"],
-			.webtivus-course-single-page button,
-			.webtivus-course-single-page [type="button"],
-			.webtivus-course-single-page [type="submit"],
-			.webtivus-catalog-wrap button,
-			.webtivus-catalog-wrap [type="button"],
-			.webtivus-catalog-wrap [type="submit"],
-			.webtivus-modal-card button,
-			.webtivus-modal-card [type="button"],
-			.webtivus-modal-card [type="submit"],
-			.webtivus-student-auth-container button,
-			.webtivus-student-auth-container [type="button"],
-			.webtivus-student-auth-container [type="submit"],
-			.webtivus-auth-card button,
-			.webtivus-auth-card [type="button"],
-			.webtivus-auth-card [type="submit"],
-			.webtivus-student-dash-wrap button,
-			.webtivus-student-dash-wrap [type="button"],
-			.webtivus-student-dash-wrap [type="submit"],
-			.webtivus-instructor-dash-wrap button,
-			.webtivus-instructor-dash-wrap [type="button"],
-			.webtivus-instructor-dash-wrap [type="submit"],
-			.auth-tab-btn,
-			.btn-auth-submit {
-				border-color: #cbd5e1;
-				color: inherit;
-				background-color: transparent;
-			}
-
-			/* Auth Tabs Explicit Reset & Styling (Complete immunity to #c36) */
-			.webtivus-auth-tabs .auth-tab-btn,
-			.webtivus-auth-tabs button.auth-tab-btn,
-			.webtivus-auth-tabs [type="button"].auth-tab-btn,
-			.webtivus-auth-card .webtivus-auth-tabs button {
-				background: transparent !important;
-				color: #64748b !important;
-				border: none !important;
-				outline: none !important;
-				box-shadow: none !important;
-			}
-			.webtivus-auth-tabs .auth-tab-btn:hover,
-			.webtivus-auth-tabs button.auth-tab-btn:hover {
-				background: #e2e8f0 !important;
-				color: #0f172a !important;
-				border: none !important;
-				outline: none !important;
-				box-shadow: none !important;
-			}
-			.webtivus-auth-tabs .auth-tab-btn:focus,
-			.webtivus-auth-tabs .auth-tab-btn:active,
-			.webtivus-auth-tabs button.auth-tab-btn:focus,
-			.webtivus-auth-tabs button.auth-tab-btn:active {
-				background: transparent !important;
-				color: #64748b !important;
-				border: none !important;
-				outline: none !important;
-				box-shadow: none !important;
-			}
-			.webtivus-auth-tabs .auth-tab-btn.active,
-			.webtivus-auth-tabs button.auth-tab-btn.active,
-			.webtivus-auth-tabs [type="button"].auth-tab-btn.active,
-			.webtivus-auth-tabs .auth-tab-btn.active:hover,
-			.webtivus-auth-tabs .auth-tab-btn.active:focus,
-			.webtivus-auth-tabs .auth-tab-btn.active:active {
-				background: #ffffff !important;
-				color: #0f172a !important;
-				border: 1px solid #e2e8f0 !important;
-				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
-				font-weight: 700 !important;
-				outline: none !important;
-			}
-
-			/* Complete & Main Action Buttons (Primary Site Colors) */
-			.webtivus-btn-complete,
-			.webtivus-btn-complete-bottom,
-			.webtivus-btn-primary,
-			.webtivus-card-btn.btn-view,
-			.webtivus-btn-cta-main,
-			.btn-auth-submit,
-			button.btn-auth-submit,
-			input[type="submit"].btn-auth-submit,
-			#btn-register-submit,
-			#btn-login-submit,
-			#btn-enroll-now,
-			#btn-enroll-now-direct,
-			#btn-free-enroll-direct,
-			#btn-free-enroll-login,
-			#btn-submit-modal-login,
-			#btn-submit-modal-register,
-			#btn-submit-manual-trx,
-			#btn-wc-direct-checkout,
-			#btn-start-quiz,
-			#btn-finish-quiz,
-			#btn-send-ai-question,
-			#btn-activate-instructor-role,
-			#btn-save-instructor-profile,
-			#btn-submit-withdrawal,
-			#btn-create-course-submit {
-				background: var(--webtivus-primary) !important;
-				color: #ffffff !important;
-				border: 1px solid var(--webtivus-primary) !important;
-				text-decoration: none !important;
-				outline: none !important;
-			}
-
-			.webtivus-btn-complete:hover,
-			.webtivus-btn-complete:focus,
-			.webtivus-btn-complete:active,
-			.webtivus-btn-complete-bottom:hover,
-			.webtivus-btn-complete-bottom:focus,
-			.webtivus-btn-complete-bottom:active,
-			.webtivus-btn-primary:hover,
-			.webtivus-btn-primary:focus,
-			.webtivus-btn-primary:active,
-			.webtivus-card-btn.btn-view:hover,
-			.webtivus-card-btn.btn-view:focus,
-			.webtivus-card-btn.btn-view:active,
-			.webtivus-btn-cta-main:hover,
-			.webtivus-btn-cta-main:focus,
-			.webtivus-btn-cta-main:active,
-			.btn-auth-submit:hover,
-			.btn-auth-submit:focus,
-			.btn-auth-submit:active,
-			button.btn-auth-submit:hover,
-			button.btn-auth-submit:focus,
-			button.btn-auth-submit:active,
-			#btn-register-submit:hover,
-			#btn-register-submit:focus,
-			#btn-register-submit:active,
-			#btn-login-submit:hover,
-			#btn-login-submit:focus,
-			#btn-login-submit:active,
-			#btn-enroll-now:hover,
-			#btn-enroll-now:focus,
-			#btn-enroll-now:active,
-			#btn-enroll-now-direct:hover,
-			#btn-enroll-now-direct:focus,
-			#btn-enroll-now-direct:active,
-			#btn-free-enroll-direct:hover,
-			#btn-free-enroll-direct:focus,
-			#btn-free-enroll-direct:active,
-			#btn-free-enroll-login:hover,
-			#btn-free-enroll-login:focus,
-			#btn-free-enroll-login:active,
-			#btn-submit-modal-login:hover,
-			#btn-submit-modal-login:focus,
-			#btn-submit-modal-login:active,
-			#btn-submit-modal-register:hover,
-			#btn-submit-modal-register:focus,
-			#btn-submit-modal-register:active,
-			#btn-submit-manual-trx:hover,
-			#btn-submit-manual-trx:focus,
-			#btn-submit-manual-trx:active,
-			#btn-wc-direct-checkout:hover,
-			#btn-wc-direct-checkout:focus,
-			#btn-wc-direct-checkout:active,
-			#btn-start-quiz:hover,
-			#btn-start-quiz:focus,
-			#btn-start-quiz:active,
-			#btn-finish-quiz:hover,
-			#btn-finish-quiz:focus,
-			#btn-finish-quiz:active,
-			#btn-send-ai-question:hover,
-			#btn-send-ai-question:focus,
-			#btn-send-ai-question:active,
-			#btn-activate-instructor-role:hover,
-			#btn-activate-instructor-role:focus,
-			#btn-activate-instructor-role:active,
-			#btn-save-instructor-profile:hover,
-			#btn-save-instructor-profile:focus,
-			#btn-save-instructor-profile:active,
-			#btn-submit-withdrawal:hover,
-			#btn-submit-withdrawal:focus,
-			#btn-submit-withdrawal:active,
-			#btn-create-course-submit:hover,
-			#btn-create-course-submit:focus,
-			#btn-create-course-submit:active {
-				background: var(--webtivus-primary-hover) !important;
-				border-color: var(--webtivus-primary-hover) !important;
-				color: #ffffff !important;
-				outline: none !important;
-			}
-
-			/* Secondary Buttons: Share and Expand All (Prevent #c36 on hover/focus) */
-			.btn-share-course,
-			button.btn-share-course {
-				background: #f8fafc !important;
-				border: 1.5px solid #e2e8f0 !important;
-				color: #475569 !important;
-				border-radius: 8px !important;
-				box-shadow: none !important;
-				outline: none !important;
-			}
-			.btn-share-course:hover,
-			.btn-share-course:focus,
-			.btn-share-course:active,
-			button.btn-share-course:hover,
-			button.btn-share-course:focus,
-			button.btn-share-course:active {
-				background: #ffffff !important;
-				border-color: var(--webtivus-primary) !important;
-				color: var(--webtivus-primary) !important;
-				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
-				outline: none !important;
-			}
-
-			.webtivus-btn-toggle-all,
-			button.webtivus-btn-toggle-all {
-				background: #ffffff !important;
-				border: 1.5px solid #cbd5e1 !important;
-				color: var(--webtivus-primary) !important;
-				border-radius: 8px !important;
-				outline: none !important;
-			}
-			.webtivus-btn-toggle-all:hover,
-			.webtivus-btn-toggle-all:focus,
-			.webtivus-btn-toggle-all:active,
-			button.webtivus-btn-toggle-all:hover,
-			button.webtivus-btn-toggle-all:focus,
-			button.webtivus-btn-toggle-all:active {
-				background: rgba(var(--webtivus-primary-rgb), 0.08) !important;
-				border-color: var(--webtivus-primary) !important;
-				color: var(--webtivus-primary-hover) !important;
-				outline: none !important;
-			}
-
-			/* Modal copy account buttons & active tabs */
-			.btn-copy-acc,
-			button.btn-copy-acc {
-				background: #ffffff !important;
-				border: 1px solid #cbd5e1 !important;
-				color: #475569 !important;
-			}
-			.btn-copy-acc:hover,
-			button.btn-copy-acc:hover {
-				border-color: var(--webtivus-primary) !important;
-				color: var(--webtivus-primary) !important;
-			}
-			.webtivus-m-tab.active {
-				background: var(--webtivus-primary) !important;
-				border-color: var(--webtivus-primary) !important;
-				color: #ffffff !important;
-			}
-
-			/* Enrolled button */
-			.webtivus-card-btn.btn-enrolled {
-				background: rgba(var(--webtivus-primary-rgb), 0.12) !important;
-				color: var(--webtivus-primary-hover) !important;
-				border: 1px solid rgba(var(--webtivus-primary-rgb), 0.3) !important;
-			}
-			.webtivus-card-btn.btn-enrolled:hover {
-				background: var(--webtivus-primary) !important;
-				color: #ffffff !important;
-			}
-
-			/* Cards */
-			.webtivus-course-card {
-				border-radius: var(--webtivus-card-radius) !important;
-			}
-			.webtivus-card-title a:hover {
-				color: var(--webtivus-primary) !important;
-			}
-
-			/* Search input focus */
-			.webtivus-search-box input:focus {
-				border-color: var(--webtivus-primary) !important;
-				box-shadow: 0 0 0 3px rgba(var(--webtivus-primary-rgb), 0.18) !important;
-			}
-
-			/* AI Assistant Toggle & Chat */
-			.webtivus-btn-ai-toggle {
-				background: var(--webtivus-primary-hover) !important;
-				color: #ffffff !important;
-			}
-			.ai-msg.user {
-				background: var(--webtivus-primary-hover) !important;
-				color: #ffffff !important;
-			}
-
-			/* Progress Bars */
-			.topbar-center .webtivus-progress-bar,
-			.webtivus-progress-bar {
-				background: linear-gradient(90deg, var(--webtivus-primary), var(--webtivus-primary-hover)) !important;
-			}
-
-			/* Curriculum & Playlist Toggle */
-			.webtivus-btn-playlist-toggle {
-				color: var(--webtivus-accent) !important;
-				border-color: rgba(var(--webtivus-primary-rgb), 0.4) !important;
-			}
-			.webtivus-btn-playlist-toggle:hover {
-				background: var(--webtivus-primary) !important;
-				color: #ffffff !important;
-			}
-
-			/* Topbar Pagination & Nav Buttons */
-			.top-nav-btn:hover {
-				background: var(--webtivus-primary) !important;
-				color: #ffffff !important;
-			}
-			.nav-arrow {
-				color: var(--webtivus-primary) !important;
-			}
-			.webtivus-nav-btn:hover {
-				border-color: var(--webtivus-primary) !important;
-			}
-			.webtivus-nav-btn.prev,
-			.webtivus-nav-btn.next {
-				border-color: rgba(var(--webtivus-primary-rgb), 0.4) !important;
-			}
-
-			/* Curriculum Active Playing Lesson */
-			.topic-items li.current-playing a {
-				color: var(--webtivus-accent) !important;
-				border-left: 4px solid var(--webtivus-primary) !important;
-				background: rgba(var(--webtivus-primary-rgb), 0.15) !important;
-			}
-			.topic-items li.is-done .icon {
-				color: var(--webtivus-primary) !important;
-			}
-
-			/* Dark Mode Player Background */
-			body.webtivus-player-body,
-			body.webtivus-quiz-body,
-			.webtivus-player-app.theme-dark {
-				background: var(--webtivus-dark-bg) !important;
-			}
-			.theme-dark .webtivus-player-main {
-				background: var(--webtivus-dark-bg) !important;
-			}
-
-			/* Student & Instructor Dashboard Navigation */
-			.webtivus-dash-nav li.active a,
-			.webtivus-dash-nav li.active a:hover,
-			.webtivus-dash-nav li.active a:focus,
-			.webtivus-dash-nav li.active a:active {
-				background: var(--webtivus-primary) !important;
-				color: #ffffff !important;
-			}
-			.webtivus-dash-nav li:not(.active) a:hover {
-				color: var(--webtivus-primary) !important;
-				background: #f1f5f9 !important;
-			}
-			.dash-avatar {
-				border-color: var(--webtivus-primary) !important;
-			}
-			.dash-badge-student {
-				background: rgba(var(--webtivus-primary-rgb), 0.15) !important;
-				color: var(--webtivus-primary-hover) !important;
-			}
-			.webtivus-check-icon,
-			.webtivus-feature-checklist li .dashicons,
-			.webtivus-feature-checklist span.dashicons {
-				color: var(--webtivus-primary) !important;
-			}
-			.webtivus-price-badge.free {
-				background: var(--webtivus-primary) !important;
-			}
-			.preview-badge,
-			.start-badge {
-				background: rgba(var(--webtivus-primary-rgb), 0.12) !important;
-				color: var(--webtivus-primary-hover) !important;
-			}
-			.webtivus-modal-tabs .webtivus-m-tab.active {
-				color: var(--webtivus-primary-hover) !important;
-				border-bottom: 2px solid var(--webtivus-primary) !important;
-			}
-		</style>
-		<?php
+		return sprintf(
+			':root { --webtivus-primary: %1$s; --webtivus-primary-hover: %2$s; --webtivus-accent: %3$s; --webtivus-dark-bg: %4$s; --webtivus-hero-start: %5$s; --webtivus-hero-end: %6$s; --webtivus-card-radius: %7$s; --webtivus-primary-rgb: %8$s; --webtivus-font-family: %9$s; }',
+			$primary,
+			$primary_hover,
+			$accent,
+			$dark_bg,
+			$hero_start,
+			$hero_end,
+			$card_radius,
+			$primary_rgb,
+			$font_stack
+		);
 	}
 
-	/**
-	 * Render Standalone Shortcodes & Page Builder Screen
-	 */
 	public static function render_shortcodes_page() {
 		?>
 		<div class="wrap webtivus-settings-wrap">
@@ -1166,7 +749,7 @@ class Webtivus_LMS_Admin_Settings {
 								<th scope="row">Google Gemini API Key</th>
 								<td>
 									<input type="password" name="webtivus_gemini_api_key" value="<?php echo esc_attr( get_option( 'webtivus_gemini_api_key' ) ); ?>" class="regular-text">
-									<p class="description">Used for AI Course Outline generation, In-Player AI Tutor, and AI Quiz generator.</p>
+									<p class="description"><?php esc_html_e( 'Optional direct Google Gemini API key fallback for AI Course Outline generation, In-Player AI Tutor, and AI Quiz generator (on WordPress 7.0+, a configured WordPress AI Client provider is used automatically first). Leave blank if not using AI features.', 'webtivus-lms' ); ?></p>
 								</td>
 							</tr>
 						</table>
@@ -1203,7 +786,7 @@ class Webtivus_LMS_Admin_Settings {
 	 * Render Visual Shortcode Builder & Cheatsheet
 	 */
 	public static function render_shortcodes_builder_tab() {
-		$categories = get_terms( array( 'taxonomy' => 'course_category', 'hide_empty' => false ) );
+		$categories = get_terms( array( 'taxonomy' => 'webtivus_course_category', 'hide_empty' => false ) );
 		$courses    = get_posts( array( 'post_type' => 'webtivus_course', 'posts_per_page' => 50 ) );
 		?>
 		<div class="webtivus-settings-card">
@@ -1348,7 +931,7 @@ class Webtivus_LMS_Admin_Settings {
 						<td><code style="font-size:14px; color:#10b981; font-weight:700;">[webtivus_student_dashboard]</code></td>
 						<td>
 							<strong>Student Learning Portal</strong><br>
-							Enrolled courses, lesson progress, quiz attempt history, downloadable QR certificates, and profile editor.
+							Enrolled courses, lesson progress, quiz attempt history, downloadable verifiable certificates, and profile editor.
 						</td>
 						<td>
 							<button type="button" class="button button-small btn-quick-copy" data-code="[webtivus_student_dashboard]">📋 Copy</button>

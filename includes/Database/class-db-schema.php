@@ -38,6 +38,22 @@ class Webtivus_LMS_DB_Schema {
 		) {$charset_collate};";
 		dbDelta( $sql_topics );
 
+		// 1b. Topic Items Ordering & Mapping Table
+		$table_topic_items = $wpdb->prefix . 'webtivus_topic_items';
+		$sql_topic_items   = "CREATE TABLE {$table_topic_items} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			topic_id bigint(20) unsigned NOT NULL,
+			item_id bigint(20) unsigned NOT NULL,
+			item_type varchar(50) NOT NULL DEFAULT 'webtivus_lesson',
+			item_order int(11) NOT NULL DEFAULT 0,
+			created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			PRIMARY KEY  (id),
+			KEY topic_id (topic_id),
+			KEY item_id (item_id),
+			KEY item_order (item_order)
+		) {$charset_collate};";
+		dbDelta( $sql_topic_items );
+
 		// 2. Enrolments Table
 		$table_enrolments = $wpdb->prefix . 'webtivus_enrolments';
 		$sql_enrolments   = "CREATE TABLE {$table_enrolments} (
@@ -218,7 +234,8 @@ class Webtivus_LMS_DB_Schema {
 		) {$charset_collate};";
 		dbDelta( $sql_certs );
 
-		update_option( 'webtivus_lms_db_version', WEBTIVUS_LMS_VERSION );
+		$schema_version = defined( 'WEBTIVUS_LMS_DB_SCHEMA_VERSION' ) ? WEBTIVUS_LMS_DB_SCHEMA_VERSION : WEBTIVUS_LMS_VERSION;
+		update_option( 'webtivus_lms_db_version', $schema_version );
 	}
 
 	/**

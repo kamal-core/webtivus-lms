@@ -183,7 +183,7 @@ class Webtivus_LMS_Multi_Instructor {
 		}
 
 		$user_id = get_current_user_id();
-		$amount  = isset( $_POST['amount'] ) ? floatval( $_POST['amount'] ) : 0;
+		$amount  = isset( $_POST['amount'] ) ? floatval( sanitize_text_field( wp_unslash( $_POST['amount'] ) ) ) : 0;
 		$method  = isset( $_POST['method'] ) ? sanitize_text_field( wp_unslash( $_POST['method'] ) ) : 'bank_transfer';
 		$details = isset( $_POST['details'] ) ? sanitize_textarea_field( wp_unslash( $_POST['details'] ) ) : '';
 

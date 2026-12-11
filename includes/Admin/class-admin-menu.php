@@ -74,9 +74,11 @@ class Webtivus_LMS_Admin_Menu {
 		$lms_cpts   = array( 'webtivus_course', 'webtivus_lesson', 'webtivus_quiz', 'webtivus_assignment', 'webtivus_certificate' );
 		$is_lms_cpt = in_array( $post_type, $lms_cpts, true );
 		$is_lms_menu = ( false !== strpos( $hook, 'webtivus' ) );
+		$screen     = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		$is_lms_tax = ( $screen && in_array( $screen->taxonomy, array( 'webtivus_course_category', 'webtivus_course_level' ), true ) );
 
 		// M-BUG-6 Fix: Only enqueue on LMS screens
-		if ( ! $is_lms_cpt && ! $is_lms_menu ) {
+		if ( ! $is_lms_cpt && ! $is_lms_menu && ! $is_lms_tax ) {
 			return;
 		}
 

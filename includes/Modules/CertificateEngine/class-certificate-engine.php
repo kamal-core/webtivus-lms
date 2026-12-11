@@ -2,7 +2,7 @@
 /**
  * Webtivus LMS Certificate Engine
  *
- * Issues dynamic certificates with unique QR verification hashes.
+ * Issues dynamic verifiable certificates with unique SHA-256 verification hashes.
  *
  * @package WebtivusLMS\Modules\CertificateEngine
  */

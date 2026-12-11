@@ -94,7 +94,7 @@ class Webtivus_LMS_Certificate_CPT {
 			<p>
 				<label>
 					<input type="checkbox" name="webtivus_cert_show_qr" value="yes" <?php checked( $show_qr, 'yes' ); ?>>
-					<strong>Include Anti-Fraud Verification QR Code</strong> (Allows anyone scanning with a phone to verify authenticity online)
+					<strong><?php esc_html_e( 'Include Public Verification Hash', 'webtivus-lms' ); ?></strong> (<?php esc_html_e( 'Displays a unique verification ID and public link to verify certificate authenticity online', 'webtivus-lms' ); ?>)
 				</label>
 			</p>
 		</div>

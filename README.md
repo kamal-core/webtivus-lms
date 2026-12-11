@@ -1,14 +1,14 @@
 # 🚀 Webtivus LMS - Next-Gen Learning Management System for WordPress
 
-**Webtivus LMS** is an enterprise-grade, ultra-advanced WordPress Learning Management System designed to surpass existing platforms (like Tutor LMS & LearnDash) with native AI automation, next-gen video security, and interactive developer sandboxes.
+**Webtivus LMS** is a WordPress Learning Management System engineered for modern online academies, instructors, and technical bootcamps with optional AI automation, canvas video watermarking, and interactive developer sandboxes.
 
 ---
 
 ## ✨ Features Breakdown
 
-### 1. Tutor LMS Equivalent & Enhanced Modules
-* **Course & Curriculum Builder:** Drag-and-drop course, topic, and lesson creator with zero clutter.
-* **Modern Distraction-Free Player:** Fullscreen, responsive player with seamless playlist navigation, dark mode, and progress tracking.
+### 1. Core LMS Modules
+* **Course & Curriculum Builder:** Structured course, topic, lesson, quiz, and assignment creator.
+* **Modern Distraction-Free Player:** Fullscreen, responsive player with playlist navigation, dark mode, and progress tracking.
 * **Advanced Quiz System:** Multi-choice, Single choice, True/False, and Open-ended questions with passing grades, timers, and attempt limits.
 * **Assignments & Grading:** Homework submission, deadlines, and scoring system.
 * **Certificate Engine & Verification:** Dynamic certificate generator with unique 64-character SHA-256 verification hash and public online validation.
@@ -27,17 +27,18 @@
 ---
 
 ## 🗂️ Database Architecture (Custom Scalable Tables)
-Webtivus LMS bypasses WordPress postmeta bottlenecks by maintaining high-performance custom tables:
+Webtivus LMS maintains dedicated custom tables alongside WordPress core post types:
 1. `wp_webtivus_topics` - Course topics and module hierarchy
-2. `wp_webtivus_enrolments` - Student enrollment state and validity
-3. `wp_webtivus_progress` - Real-time lesson watch time and completion
-4. `wp_webtivus_quiz_attempts` - Attempt scoring, duration, and tab switch count
-5. `wp_webtivus_quiz_answers` - Student question responses
-6. `wp_webtivus_assignment_submissions` - Assignment files and reviews
-7. `wp_webtivus_earnings` - Multi-instructor revenue breakdown
-8. `wp_webtivus_withdrawals` - Payout requests and statuses
-9. `wp_webtivus_qa` - Course and lesson Q&A discussions
-10. `wp_webtivus_issued_certificates` - Unique certificate hashes for public validation
+2. `wp_webtivus_topic_items` - Ordered lesson, quiz, and assignment items within topics
+3. `wp_webtivus_enrolments` - Student enrollment state and validity
+4. `wp_webtivus_progress` - Real-time lesson watch time and completion
+5. `wp_webtivus_quiz_attempts` - Attempt scoring, duration, and tab switch count
+6. `wp_webtivus_quiz_answers` - Student question responses
+7. `wp_webtivus_assignment_submissions` - Assignment files and reviews
+8. `wp_webtivus_earnings` - Multi-instructor revenue breakdown
+9. `wp_webtivus_withdrawals` - Payout requests and statuses
+10. `wp_webtivus_qa` - Course and lesson Q&A discussions
+11. `wp_webtivus_issued_certificates` - Unique certificate hashes for public validation
 
 ---
 

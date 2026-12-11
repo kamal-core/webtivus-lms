@@ -45,7 +45,7 @@ class Webtivus_LMS_Course_Player {
 			if ( file_exists( $custom_template ) ) {
 				return $custom_template;
 			}
-		} elseif ( is_post_type_archive( 'webtivus_course' ) || is_tax( 'course_category' ) || is_tax( 'course_level' ) ) {
+		} elseif ( is_post_type_archive( 'webtivus_course' ) || is_tax( 'webtivus_course_category' ) || is_tax( 'webtivus_course_level' ) ) {
 			$custom_template = WEBTIVUS_LMS_TEMPLATES_PATH . 'archive-course.php';
 			if ( file_exists( $custom_template ) ) {
 				return $custom_template;

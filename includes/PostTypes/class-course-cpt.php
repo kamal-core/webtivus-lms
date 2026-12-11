@@ -67,7 +67,7 @@ class Webtivus_LMS_Course_CPT {
 	private static function register_taxonomies() {
 		// Course Category
 		register_taxonomy(
-			'course_category',
+			'webtivus_course_category',
 			self::POST_TYPE,
 			array(
 				'labels' => array(
@@ -85,7 +85,7 @@ class Webtivus_LMS_Course_CPT {
 
 		// Course Difficulty Level
 		register_taxonomy(
-			'course_level',
+			'webtivus_course_level',
 			self::POST_TYPE,
 			array(
 				'labels' => array(
@@ -95,6 +95,8 @@ class Webtivus_LMS_Course_CPT {
 				'hierarchical'      => false,
 				'show_ui'           => true,
 				'show_admin_column' => true,
+				'query_var'         => true,
+				'rewrite'           => array( 'slug' => 'course-level' ),
 				'show_in_rest'      => false,
 			)
 		);
@@ -322,15 +324,14 @@ class Webtivus_LMS_Course_CPT {
 
 		foreach ( $fields as $field => $sanitizer ) {
 			if ( isset( $_POST[ $field ] ) ) {
-				$raw_val = wp_unslash( $_POST[ $field ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized below.
 				if ( 'esc_url_raw' === $sanitizer ) {
-					$val = esc_url_raw( $raw_val );
+					$val = esc_url_raw( wp_unslash( $_POST[ $field ] ) );
 				} elseif ( 'sanitize_textarea_field' === $sanitizer ) {
-					$val = sanitize_textarea_field( $raw_val );
+					$val = sanitize_textarea_field( wp_unslash( $_POST[ $field ] ) );
 				} elseif ( 'absint' === $sanitizer ) {
-					$val = absint( $raw_val );
+					$val = absint( wp_unslash( $_POST[ $field ] ) );
 				} else {
-					$val = sanitize_text_field( $raw_val );
+					$val = sanitize_text_field( wp_unslash( $_POST[ $field ] ) );
 				}
 				update_post_meta( $post_id, '_' . $field, $val );
 			} else {

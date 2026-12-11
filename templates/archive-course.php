@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 
 $webtivus_current_cat = '';
-if ( is_tax( 'course_category' ) ) {
+if ( is_tax( 'webtivus_course_category' ) ) {
 	$webtivus_term = get_queried_object();
 	if ( $webtivus_term && isset( $webtivus_term->slug ) ) {
 		$webtivus_current_cat = sanitize_text_field( (string) $webtivus_term->slug );
@@ -20,7 +20,7 @@ if ( is_tax( 'course_category' ) ) {
 }
 
 $webtivus_current_lvl = '';
-if ( is_tax( 'course_level' ) ) {
+if ( is_tax( 'webtivus_course_level' ) ) {
 	$webtivus_lvl_term = get_queried_object();
 	if ( $webtivus_lvl_term && isset( $webtivus_lvl_term->slug ) ) {
 		$webtivus_current_lvl = sanitize_text_field( (string) $webtivus_lvl_term->slug );

@@ -15,6 +15,26 @@ class Webtivus_LMS_Activator {
 	 * Run all activation tasks.
 	 */
 	public static function activate() {
+		if ( function_exists( 'webtivus_lms_get_missing_requirements' ) ) {
+			$missing = webtivus_lms_get_missing_requirements();
+			if ( ! empty( $missing ) ) {
+				if ( function_exists( 'deactivate_plugins' ) && defined( 'WEBTIVUS_LMS_BASENAME' ) ) {
+					deactivate_plugins( WEBTIVUS_LMS_BASENAME );
+				}
+				wp_die(
+					esc_html(
+						sprintf(
+							/* translators: %s: comma-separated list of missing requirements */
+							__( 'Webtivus LMS could not be activated because the following requirements are missing: %s.', 'webtivus-lms' ),
+							implode( ', ', $missing )
+						)
+					),
+					esc_html__( 'Plugin Activation Error', 'webtivus-lms' ),
+					array( 'back_link' => true )
+				);
+			}
+		}
+
 		// 1. Create DB Tables
 		Webtivus_LMS_DB_Schema::create_tables();
 
@@ -107,6 +127,11 @@ class Webtivus_LMS_Activator {
 				'content' => '[webtivus_student_auth]',
 				'slug'    => 'student-login',
 			),
+			'webtivus_become_instructor_page_id' => array(
+				'title'   => __( 'Become an Instructor', 'webtivus-lms' ),
+				'content' => '[webtivus_become_instructor]',
+				'slug'    => 'become-instructor',
+			),
 		);
 
 		foreach ( $pages as $opt_key => $page_data ) {
@@ -131,7 +156,24 @@ class Webtivus_LMS_Activator {
 	}
 
 	/**
+	 * Ensure the Become an Instructor page exists when its option is empty or missing.
+	 */
+	public static function ensure_become_instructor_page() {
+		$opt_val = get_option( 'webtivus_become_instructor_page_id' );
+		if ( ! empty( $opt_val ) && get_post( absint( $opt_val ) ) && 'trash' !== get_post_status( absint( $opt_val ) ) ) {
+			return;
+		}
+		self::ensure_page(
+			'webtivus_become_instructor_page_id',
+			__( 'Become an Instructor', 'webtivus-lms' ),
+			'[webtivus_become_instructor]',
+			'become-instructor'
+		);
+	}
+
+	/**
 	 * Create or link a single default LMS page if its option is empty or invalid.
+	 * Only pages newly inserted by the plugin are recorded for optional removal on uninstall.
 	 */
 	private static function ensure_page( $opt_key, $title, $content, $slug ) {
 		$existing_page_id = absint( get_option( $opt_key ) );
@@ -157,6 +199,12 @@ class Webtivus_LMS_Activator {
 		);
 		if ( ! is_wp_error( $new_page_id ) && $new_page_id > 0 ) {
 			update_option( $opt_key, $new_page_id );
+			$created_pages = get_option( 'webtivus_created_page_ids', array() );
+			if ( ! is_array( $created_pages ) ) {
+				$created_pages = array();
+			}
+			$created_pages[] = (int) $new_page_id;
+			update_option( 'webtivus_created_page_ids', array_values( array_unique( array_map( 'absint', $created_pages ) ) ) );
 		}
 	}
 

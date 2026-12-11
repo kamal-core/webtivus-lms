@@ -403,8 +403,7 @@ class Webtivus_LMS_Course_Builder {
 		global $wpdb;
 		$table_topics = $wpdb->prefix . 'webtivus_topics';
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Integer IDs sanitized with absint() in the loop below.
-		$topics_order = isset( $_POST['topics'] ) ? (array) wp_unslash( $_POST['topics'] ) : array();
+		$topics_order = isset( $_POST['topics'] ) && is_array( $_POST['topics'] ) ? map_deep( wp_unslash( $_POST['topics'] ), 'absint' ) : array();
 		foreach ( $topics_order as $order => $topic_id ) {
 			$wpdb->update(
 				$table_topics,
@@ -415,10 +414,9 @@ class Webtivus_LMS_Course_Builder {
 			);
 		}
 
-		if ( isset( $_POST['items'] ) ) {
+		if ( isset( $_POST['items'] ) && is_array( $_POST['items'] ) ) {
 			$table_items = $wpdb->prefix . 'webtivus_topic_items';
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Integer IDs sanitized with absint() in the loop below.
-			$items_order = (array) wp_unslash( $_POST['items'] );
+			$items_order = map_deep( wp_unslash( $_POST['items'] ), 'absint' );
 			foreach ( $items_order as $item_order => $item_row_id ) {
 				$wpdb->update(
 					$table_items,

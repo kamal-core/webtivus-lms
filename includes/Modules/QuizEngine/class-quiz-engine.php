@@ -148,8 +148,7 @@ class Webtivus_LMS_Quiz_Engine {
 		$attempt_id = isset( $_POST['attempt_id'] ) ? absint( $_POST['attempt_id'] ) : 0;
 		$quiz_id    = isset( $_POST['quiz_id'] ) ? absint( $_POST['quiz_id'] ) : 0;
 		$course_id  = isset( $_POST['course_id'] ) ? absint( $_POST['course_id'] ) : 0;
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Answers array recursively sanitized per key/value below.
-		$raw_answers = isset( $_POST['answers'] ) ? (array) wp_unslash( $_POST['answers'] ) : array();
+		$raw_answers = isset( $_POST['answers'] ) && is_array( $_POST['answers'] ) ? map_deep( wp_unslash( $_POST['answers'] ), 'sanitize_text_field' ) : array();
 		$answers     = array();
 		foreach ( $raw_answers as $ans_k => $ans_v ) {
 			$sanitized_k = sanitize_key( $ans_k );

@@ -136,15 +136,15 @@
 	padding-bottom: 10px;
 }
 
-.badge {
+.webtivus-enrolments-wrap .badge, .webtivus-admin-wrap .badge, .webtivus-settings-wrap .badge {
 	display: inline-block;
 	padding: 3px 8px;
 	border-radius: 4px;
 	font-size: 12px;
 	font-weight: 600;
 }
-.badge.status-enrolled, .badge.status-approved { background: #dcfce7; color: #166534; }
-.badge.status-pending { background: #fef9c3; color: #854d0e; }
+.webtivus-enrolments-wrap .badge.status-enrolled, .webtivus-admin-wrap .badge.status-enrolled, .webtivus-settings-wrap .badge.status-enrolled, .webtivus-enrolments-wrap .badge.status-approved, .webtivus-admin-wrap .badge.status-approved, .webtivus-settings-wrap .badge.status-approved { background: #dcfce7; color: #166534; }
+.webtivus-enrolments-wrap .badge.status-pending, .webtivus-admin-wrap .badge.status-pending, .webtivus-settings-wrap .badge.status-pending { background: #fef9c3; color: #854d0e; }
 
 
 /* ==========================================================================
@@ -217,7 +217,7 @@
 	padding: 8px 12px;
 }
 
-.q-options-container {
+.webtivus-question-card .q-options-container {
 	background: #f8fafc;
 	border: 1px solid #e2e8f0;
 	border-radius: 6px;
@@ -225,7 +225,7 @@
 	margin-bottom: 15px;
 }
 
-.q-options-header {
+.webtivus-question-card .q-options-header {
 	font-size: 12px;
 	font-weight: 700;
 	color: #64748b;
@@ -235,25 +235,25 @@
 	justify-content: space-between;
 }
 
-.q-options-list {
+.webtivus-question-card .q-options-list {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
 	margin-bottom: 10px;
 }
 
-.q-option-row {
+.webtivus-question-card .q-option-row {
 	display: flex;
 	align-items: center;
 	gap: 10px;
 }
 
-.q-option-row input[type="text"] {
+.webtivus-question-card .q-option-row input[type="text"] {
 	flex: 1;
 	padding: 6px 10px;
 }
 
-.q-option-row .btn-del-opt {
+.webtivus-question-card .q-option-row .btn-del-opt {
 	color: #ef4444;
 	cursor: pointer;
 	border: none;
@@ -262,7 +262,7 @@
 	line-height: 1;
 }
 
-.q-option-row .btn-del-opt:hover {
+.webtivus-question-card .q-option-row .btn-del-opt:hover {
 	color: #b91c1c;
 }
 
@@ -281,8 +281,7 @@
 	color: #b91c1c;
 }
 
-.webtivus-question-card .btn-move-q-up,
-.webtivus-question-card .btn-move-q-down {
+.webtivus-question-card .btn-move-q-up, .webtivus-question-card .btn-move-q-down {
 	padding: 0 6px;
 	height: 26px;
 	line-height: 24px;
@@ -358,7 +357,7 @@
 	padding: 20px;
 }
 
-.btn-unlink-item:hover {
+.webtivus-topic-item .btn-unlink-item:hover {
 	color: #ef4444 !important;
 }
 
@@ -499,7 +498,7 @@
 	border-color: #cbd5e1;
 }
 
-.kpi-icon-wrap {
+.webtivus-enrolments-wrap .kpi-icon-wrap, .webtivus-admin-wrap .kpi-icon-wrap, .webtivus-settings-wrap .kpi-icon-wrap {
 	width: 48px;
 	height: 48px;
 	border-radius: 12px;
@@ -510,31 +509,31 @@
 	flex-shrink: 0;
 }
 
-.icon-green {
+.webtivus-enrolments-wrap .icon-green, .webtivus-admin-wrap .icon-green, .webtivus-settings-wrap .icon-green {
 	background: #ecfdf5;
 	border: 1px solid #a7f3d0;
 }
 
-.icon-blue {
+.webtivus-enrolments-wrap .icon-blue, .webtivus-admin-wrap .icon-blue, .webtivus-settings-wrap .icon-blue {
 	background: #eff6ff;
 	border: 1px solid #bfdbfe;
 }
 
-.icon-amber {
+.webtivus-enrolments-wrap .icon-amber, .webtivus-admin-wrap .icon-amber, .webtivus-settings-wrap .icon-amber {
 	background: #fffbeb;
 	border: 1px solid #fde68a;
 }
 
-.icon-purple {
+.webtivus-enrolments-wrap .icon-purple, .webtivus-admin-wrap .icon-purple, .webtivus-settings-wrap .icon-purple {
 	background: #faf5ff;
 	border: 1px solid #e9d5ff;
 }
 
-.kpi-body {
+.webtivus-enrolments-wrap .kpi-body, .webtivus-admin-wrap .kpi-body, .webtivus-settings-wrap .kpi-body {
 	flex-grow: 1;
 }
 
-.kpi-label {
+.webtivus-enrolments-wrap .kpi-label, .webtivus-admin-wrap .kpi-label, .webtivus-settings-wrap .kpi-label {
 	font-size: 12px;
 	font-weight: 600;
 	color: #64748b;
@@ -544,7 +543,7 @@
 	margin-bottom: 3px;
 }
 
-.kpi-value {
+.webtivus-enrolments-wrap .kpi-value, .webtivus-admin-wrap .kpi-value, .webtivus-settings-wrap .kpi-value {
 	font-size: 24px;
 	font-weight: 800;
 	color: #0f172a;
@@ -552,7 +551,7 @@
 	letter-spacing: -0.02em;
 }
 
-.kpi-meta {
+.webtivus-enrolments-wrap .kpi-meta, .webtivus-admin-wrap .kpi-meta, .webtivus-settings-wrap .kpi-meta {
 	font-size: 11.5px;
 	color: #94a3b8;
 	margin-top: 3px;
@@ -579,7 +578,7 @@
 	gap: 12px;
 }
 
-.alert-content {
+.webtivus-enrolments-wrap .alert-content, .webtivus-admin-wrap .alert-content, .webtivus-settings-wrap .alert-content {
 	display: flex;
 	align-items: center;
 	gap: 10px;
@@ -587,7 +586,7 @@
 	color: #92400e;
 }
 
-.alert-icon {
+.webtivus-enrolments-wrap .alert-icon, .webtivus-admin-wrap .alert-icon, .webtivus-settings-wrap .alert-icon {
 	font-size: 18px;
 }
 
@@ -656,7 +655,7 @@
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
-.pill-badge {
+.webtivus-enrolments-wrap .pill-badge, .webtivus-admin-wrap .pill-badge, .webtivus-settings-wrap .pill-badge {
 	font-size: 11px;
 	font-weight: 700;
 	padding: 1px 6px;
@@ -665,17 +664,17 @@
 	color: #475569;
 }
 
-.badge-amber {
+.webtivus-enrolments-wrap .badge-amber, .webtivus-admin-wrap .badge-amber, .webtivus-settings-wrap .badge-amber {
 	background: #fef3c7;
 	color: #b45309;
 }
 
-.badge-green {
+.webtivus-enrolments-wrap .badge-green, .webtivus-admin-wrap .badge-green, .webtivus-settings-wrap .badge-green {
 	background: #dcfce7;
 	color: #15803d;
 }
 
-.badge-muted {
+.webtivus-enrolments-wrap .badge-muted, .webtivus-admin-wrap .badge-muted, .webtivus-settings-wrap .badge-muted {
 	background: #fee2e2;
 	color: #b91c1c;
 }
@@ -684,7 +683,7 @@
 	margin: 0;
 }
 
-.filter-inputs-row {
+.webtivus-enrolments-wrap .filter-inputs-row, .webtivus-admin-wrap .filter-inputs-row, .webtivus-settings-wrap .filter-inputs-row {
 	display: flex;
 	align-items: center;
 	gap: 10px;
@@ -780,7 +779,7 @@
 	overflow: hidden;
 }
 
-.table-responsive-container {
+.webtivus-enrolments-wrap .table-responsive-container, .webtivus-admin-wrap .table-responsive-container, .webtivus-settings-wrap .table-responsive-container {
 	overflow-x: auto;
 	-webkit-overflow-scrolling: touch;
 }
@@ -827,7 +826,7 @@
 }
 
 /* Table Cells */
-.badge-id {
+.webtivus-enrolments-wrap .badge-id, .webtivus-admin-wrap .badge-id, .webtivus-settings-wrap .badge-id {
 	display: inline-block;
 	font-size: 12px;
 	font-weight: 700;
@@ -838,13 +837,13 @@
 	font-family: monospace;
 }
 
-.student-profile-cell {
+.webtivus-enrolments-wrap .student-profile-cell, .webtivus-admin-wrap .student-profile-cell, .webtivus-settings-wrap .student-profile-cell {
 	display: flex;
 	align-items: center;
 	gap: 12px;
 }
 
-.student-avatar-ring {
+.webtivus-enrolments-wrap .student-avatar-ring, .webtivus-admin-wrap .student-avatar-ring, .webtivus-settings-wrap .student-avatar-ring {
 	border-radius: 50%;
 	padding: 2px;
 	border: 1.5px solid #e2e8f0;
@@ -853,12 +852,12 @@
 	display: flex;
 }
 
-.student-avatar {
+.webtivus-enrolments-wrap .student-avatar, .webtivus-admin-wrap .student-avatar, .webtivus-settings-wrap .student-avatar {
 	border-radius: 50%;
 	display: block;
 }
 
-.student-name {
+.webtivus-enrolments-wrap .student-name, .webtivus-admin-wrap .student-name, .webtivus-settings-wrap .student-name {
 	font-weight: 700;
 	color: #0f172a !important;
 	text-decoration: none !important;
@@ -867,11 +866,11 @@
 	line-height: 1.3;
 }
 
-.student-name:hover {
+.webtivus-enrolments-wrap .student-name:hover, .webtivus-admin-wrap .student-name:hover, .webtivus-settings-wrap .student-name:hover {
 	color: #10b981 !important;
 }
 
-.student-email {
+.webtivus-enrolments-wrap .student-email, .webtivus-admin-wrap .student-email, .webtivus-settings-wrap .student-email {
 	font-size: 12px;
 	color: #64748b;
 	display: block;
@@ -882,13 +881,13 @@
 	margin-top: 2px;
 }
 
-.course-profile-cell {
+.webtivus-enrolments-wrap .course-profile-cell, .webtivus-admin-wrap .course-profile-cell, .webtivus-settings-wrap .course-profile-cell {
 	display: flex;
 	align-items: center;
 	gap: 10px;
 }
 
-.course-thumb-tiny {
+.webtivus-enrolments-wrap .course-thumb-tiny, .webtivus-admin-wrap .course-thumb-tiny, .webtivus-settings-wrap .course-thumb-tiny {
 	width: 36px;
 	height: 36px;
 	border-radius: 6px;
@@ -897,7 +896,7 @@
 	flex-shrink: 0;
 }
 
-.course-thumb-fallback {
+.webtivus-enrolments-wrap .course-thumb-fallback, .webtivus-admin-wrap .course-thumb-fallback, .webtivus-settings-wrap .course-thumb-fallback {
 	width: 36px;
 	height: 36px;
 	border-radius: 6px;
@@ -910,7 +909,7 @@
 	flex-shrink: 0;
 }
 
-.course-title-link {
+.webtivus-enrolments-wrap .course-title-link, .webtivus-admin-wrap .course-title-link, .webtivus-settings-wrap .course-title-link {
 	font-weight: 600;
 	color: #0f172a !important;
 	text-decoration: none !important;
@@ -921,22 +920,22 @@
 	gap: 4px;
 }
 
-.course-title-link:hover {
+.webtivus-enrolments-wrap .course-title-link:hover, .webtivus-admin-wrap .course-title-link:hover, .webtivus-settings-wrap .course-title-link:hover {
 	color: #10b981 !important;
 }
 
-.course-title-link:hover .external-icon {
+.webtivus-enrolments-wrap .course-title-link:hover .external-icon, .webtivus-admin-wrap .course-title-link:hover .external-icon, .webtivus-settings-wrap .course-title-link:hover .external-icon {
 	transform: translate(2px, -2px);
 }
 
-.external-icon {
+.webtivus-enrolments-wrap .external-icon, .webtivus-admin-wrap .external-icon, .webtivus-settings-wrap .external-icon {
 	font-size: 11px;
 	color: #94a3b8;
 	transition: transform 0.15s ease;
 }
 
 /* Gateway Badges */
-.gateway-badge {
+.webtivus-enrolments-wrap .gateway-badge, .webtivus-admin-wrap .gateway-badge, .webtivus-settings-wrap .gateway-badge {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -947,78 +946,78 @@
 	white-space: nowrap;
 }
 
-.gateway-badge .gw-dot {
+.webtivus-enrolments-wrap .gateway-badge .gw-dot, .webtivus-admin-wrap .gateway-badge .gw-dot, .webtivus-settings-wrap .gateway-badge .gw-dot {
 	width: 6px;
 	height: 6px;
 	border-radius: 50%;
 	display: inline-block;
 }
 
-.gw-bkash {
+.webtivus-enrolments-wrap .gw-bkash, .webtivus-admin-wrap .gw-bkash, .webtivus-settings-wrap .gw-bkash {
 	background: #fdf2f8;
 	color: #db2777;
 	border: 1px solid #fbcfe8;
 }
-.gw-bkash .gw-dot { background: #db2777; }
+.webtivus-enrolments-wrap .gw-bkash .gw-dot, .webtivus-admin-wrap .gw-bkash .gw-dot, .webtivus-settings-wrap .gw-bkash .gw-dot { background: #db2777; }
 
-.gw-nagad {
+.webtivus-enrolments-wrap .gw-nagad, .webtivus-admin-wrap .gw-nagad, .webtivus-settings-wrap .gw-nagad {
 	background: #fff7ed;
 	color: #ea580c;
 	border: 1px solid #fed7aa;
 }
-.gw-nagad .gw-dot { background: #ea580c; }
+.webtivus-enrolments-wrap .gw-nagad .gw-dot, .webtivus-admin-wrap .gw-nagad .gw-dot, .webtivus-settings-wrap .gw-nagad .gw-dot { background: #ea580c; }
 
-.gw-rocket {
+.webtivus-enrolments-wrap .gw-rocket, .webtivus-admin-wrap .gw-rocket, .webtivus-settings-wrap .gw-rocket {
 	background: #faf5ff;
 	color: #9333ea;
 	border: 1px solid #e9d5ff;
 }
-.gw-rocket .gw-dot { background: #9333ea; }
+.webtivus-enrolments-wrap .gw-rocket .gw-dot, .webtivus-admin-wrap .gw-rocket .gw-dot, .webtivus-settings-wrap .gw-rocket .gw-dot { background: #9333ea; }
 
-.gw-wc {
+.webtivus-enrolments-wrap .gw-wc, .webtivus-admin-wrap .gw-wc, .webtivus-settings-wrap .gw-wc {
 	background: #eff6ff;
 	color: #2563eb;
 	border: 1px solid #bfdbfe;
 }
-.gw-wc .gw-dot { background: #2563eb; }
+.webtivus-enrolments-wrap .gw-wc .gw-dot, .webtivus-admin-wrap .gw-wc .gw-dot, .webtivus-settings-wrap .gw-wc .gw-dot { background: #2563eb; }
 
-.gw-manual {
+.webtivus-enrolments-wrap .gw-manual, .webtivus-admin-wrap .gw-manual, .webtivus-settings-wrap .gw-manual {
 	background: #f1f5f9;
 	color: #475569;
 	border: 1px solid #cbd5e1;
 }
-.gw-manual .gw-dot { background: #475569; }
+.webtivus-enrolments-wrap .gw-manual .gw-dot, .webtivus-admin-wrap .gw-manual .gw-dot, .webtivus-settings-wrap .gw-manual .gw-dot { background: #475569; }
 
-.gw-free {
+.webtivus-enrolments-wrap .gw-free, .webtivus-admin-wrap .gw-free, .webtivus-settings-wrap .gw-free {
 	background: #f0fdf4;
 	color: #16a34a;
 	border: 1px solid #bbf7d0;
 }
-.gw-free .gw-dot { background: #16a34a; }
+.webtivus-enrolments-wrap .gw-free .gw-dot, .webtivus-admin-wrap .gw-free .gw-dot, .webtivus-settings-wrap .gw-free .gw-dot { background: #16a34a; }
 
-.gw-bank {
+.webtivus-enrolments-wrap .gw-bank, .webtivus-admin-wrap .gw-bank, .webtivus-settings-wrap .gw-bank {
 	background: #eff6ff;
 	color: #1d4ed8;
 	border: 1px solid #bfdbfe;
 }
-.gw-bank .gw-dot { background: #1d4ed8; }
+.webtivus-enrolments-wrap .gw-bank .gw-dot, .webtivus-admin-wrap .gw-bank .gw-dot, .webtivus-settings-wrap .gw-bank .gw-dot { background: #1d4ed8; }
 
-.gw-paypal {
+.webtivus-enrolments-wrap .gw-paypal, .webtivus-admin-wrap .gw-paypal, .webtivus-settings-wrap .gw-paypal {
 	background: #f0f9ff;
 	color: #0284c7;
 	border: 1px solid #bae6fd;
 }
-.gw-paypal .gw-dot { background: #0284c7; }
+.webtivus-enrolments-wrap .gw-paypal .gw-dot, .webtivus-admin-wrap .gw-paypal .gw-dot, .webtivus-settings-wrap .gw-paypal .gw-dot { background: #0284c7; }
 
-.gw-stripe {
+.webtivus-enrolments-wrap .gw-stripe, .webtivus-admin-wrap .gw-stripe, .webtivus-settings-wrap .gw-stripe {
 	background: #eef2ff;
 	color: #4f46e5;
 	border: 1px solid #c7d2fe;
 }
-.gw-stripe .gw-dot { background: #4f46e5; }
+.webtivus-enrolments-wrap .gw-stripe .gw-dot, .webtivus-admin-wrap .gw-stripe .gw-dot, .webtivus-settings-wrap .gw-stripe .gw-dot { background: #4f46e5; }
 
 /* Account Details Box in Table */
-.account-details-box {
+.webtivus-enrolments-wrap .account-details-box, .webtivus-admin-wrap .account-details-box, .webtivus-settings-wrap .account-details-box {
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
@@ -1030,7 +1029,7 @@
 	max-width: 340px;
 }
 
-.account-text-wrap code {
+.webtivus-enrolments-wrap .account-text-wrap code, .webtivus-admin-wrap .account-text-wrap code, .webtivus-settings-wrap .account-text-wrap code {
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
 	font-size: 12px;
 	color: #1e293b;
@@ -1041,7 +1040,7 @@
 	word-break: break-word;
 }
 
-.btn-copy-account {
+.webtivus-enrolments-wrap .btn-copy-account, .webtivus-admin-wrap .btn-copy-account, .webtivus-settings-wrap .btn-copy-account {
 	background: #ffffff;
 	border: 1px solid #cbd5e1;
 	border-radius: 5px;
@@ -1054,13 +1053,13 @@
 	transition: all 0.15s;
 }
 
-.btn-copy-account:hover {
+.webtivus-enrolments-wrap .btn-copy-account:hover, .webtivus-admin-wrap .btn-copy-account:hover, .webtivus-settings-wrap .btn-copy-account:hover {
 	background: #ecfdf5;
 	border-color: #10b981;
 	color: #065f46;
 }
 
-.badge-status-pill {
+.webtivus-enrolments-wrap .badge-status-pill, .webtivus-admin-wrap .badge-status-pill, .webtivus-settings-wrap .badge-status-pill {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -1071,32 +1070,32 @@
 	white-space: nowrap;
 }
 
-.pill-status-pending {
+.webtivus-enrolments-wrap .pill-status-pending, .webtivus-admin-wrap .pill-status-pending, .webtivus-settings-wrap .pill-status-pending {
 	background: #fef3c7;
 	color: #b45309;
 	border: 1px solid #fde68a;
 }
 
-.pill-status-active {
+.webtivus-enrolments-wrap .pill-status-active, .webtivus-admin-wrap .pill-status-active, .webtivus-settings-wrap .pill-status-active {
 	background: #dcfce7;
 	color: #15803d;
 	border: 1px solid #bbf7d0;
 }
 
-.pill-status-cancelled {
+.webtivus-enrolments-wrap .pill-status-cancelled, .webtivus-admin-wrap .pill-status-cancelled, .webtivus-settings-wrap .pill-status-cancelled {
 	background: #fee2e2;
 	color: #b91c1c;
 	border: 1px solid #fecdd3;
 }
 
-.status-pulse-dot {
+.webtivus-enrolments-wrap .status-pulse-dot, .webtivus-admin-wrap .status-pulse-dot, .webtivus-settings-wrap .status-pulse-dot {
 	width: 6px;
 	height: 6px;
 	border-radius: 50%;
 	background: #d97706;
 	display: inline-block;
 	box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25);
-	animation: pulseStatusDot 1.5s infinite;
+	animation: webtivusPulseStatusDot 1.5s infinite;
 }
 
 .webtivus-btn-action-primary {
@@ -1141,13 +1140,13 @@
 }
 
 /* Amount */
-.amount-paid {
+.webtivus-enrolments-wrap .amount-paid, .webtivus-admin-wrap .amount-paid, .webtivus-settings-wrap .amount-paid {
 	font-size: 13.5px;
 	font-weight: 800;
 	color: #0f172a;
 }
 
-.amount-free {
+.webtivus-enrolments-wrap .amount-free, .webtivus-admin-wrap .amount-free, .webtivus-settings-wrap .amount-free {
 	font-size: 12px;
 	font-weight: 700;
 	color: #16a34a;
@@ -1157,13 +1156,13 @@
 }
 
 /* TrxID / Order */
-.trx-info-box {
+.webtivus-enrolments-wrap .trx-info-box, .webtivus-admin-wrap .trx-info-box, .webtivus-settings-wrap .trx-info-box {
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
 }
 
-.trx-tag {
+.webtivus-enrolments-wrap .trx-tag, .webtivus-admin-wrap .trx-tag, .webtivus-settings-wrap .trx-tag {
 	display: inline-flex;
 	align-items: center;
 	gap: 5px;
@@ -1175,13 +1174,13 @@
 	transition: all 0.15s;
 }
 
-.trx-tag:hover {
+.webtivus-enrolments-wrap .trx-tag:hover, .webtivus-admin-wrap .trx-tag:hover, .webtivus-settings-wrap .trx-tag:hover {
 	border-color: #10b981;
 	background: #ecfdf5;
 	color: #065f46;
 }
 
-.trx-tag code {
+.webtivus-enrolments-wrap .trx-tag code, .webtivus-admin-wrap .trx-tag code, .webtivus-settings-wrap .trx-tag code {
 	font-family: monospace;
 	font-size: 12px;
 	font-weight: 700;
@@ -1190,12 +1189,12 @@
 	padding: 0;
 }
 
-.copy-icon {
+.webtivus-enrolments-wrap .copy-icon, .webtivus-admin-wrap .copy-icon, .webtivus-settings-wrap .copy-icon {
 	font-size: 11px;
 	opacity: 0.6;
 }
 
-.sender-phone {
+.webtivus-enrolments-wrap .sender-phone, .webtivus-admin-wrap .sender-phone, .webtivus-settings-wrap .sender-phone {
 	font-size: 11.5px;
 	color: #64748b;
 	display: flex;
@@ -1203,7 +1202,7 @@
 	gap: 3px;
 }
 
-.wc-order-link {
+.webtivus-enrolments-wrap .wc-order-link, .webtivus-admin-wrap .wc-order-link, .webtivus-settings-wrap .wc-order-link {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
@@ -1218,13 +1217,13 @@
 	transition: all 0.15s;
 }
 
-.wc-order-link:hover {
+.webtivus-enrolments-wrap .wc-order-link:hover, .webtivus-admin-wrap .wc-order-link:hover, .webtivus-settings-wrap .wc-order-link:hover {
 	background: #2563eb;
 	color: #ffffff !important;
 }
 
 /* Status Pill */
-.status-pill {
+.webtivus-enrolments-wrap .status-pill, .webtivus-admin-wrap .status-pill, .webtivus-settings-wrap .status-pill {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -1235,71 +1234,71 @@
 	white-space: nowrap;
 }
 
-.status-dot {
+.webtivus-enrolments-wrap .status-dot, .webtivus-admin-wrap .status-dot, .webtivus-settings-wrap .status-dot {
 	width: 6px;
 	height: 6px;
 	border-radius: 50%;
 	display: inline-block;
 }
 
-.status-enrolled {
+.webtivus-enrolments-wrap .status-enrolled, .webtivus-admin-wrap .status-enrolled, .webtivus-settings-wrap .status-enrolled {
 	background: #dcfce7;
 	color: #15803d;
 	border: 1px solid #bbf7d0;
 }
-.status-enrolled .status-dot { background: #16a34a; }
+.webtivus-enrolments-wrap .status-enrolled .status-dot, .webtivus-admin-wrap .status-enrolled .status-dot, .webtivus-settings-wrap .status-enrolled .status-dot { background: #16a34a; }
 
-.status-pending {
+.webtivus-enrolments-wrap .status-pending, .webtivus-admin-wrap .status-pending, .webtivus-settings-wrap .status-pending {
 	background: #fef3c7;
 	color: #b45309;
 	border: 1px solid #fde68a;
 }
-.status-pending .status-dot { background: #d97706; }
+.webtivus-enrolments-wrap .status-pending .status-dot, .webtivus-admin-wrap .status-pending .status-dot, .webtivus-settings-wrap .status-pending .status-dot { background: #d97706; }
 
-.dot-pulse {
+.webtivus-enrolments-wrap .dot-pulse, .webtivus-admin-wrap .dot-pulse, .webtivus-settings-wrap .dot-pulse {
 	box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25);
-	animation: pulseStatusDot 1.5s infinite;
+	animation: webtivusPulseStatusDot 1.5s infinite;
 }
 
-@keyframes pulseStatusDot {
+@keyframes webtivusPulseStatusDot {
 	0% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.4); }
 	70% { box-shadow: 0 0 0 5px rgba(217, 119, 6, 0); }
 	100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
 }
 
-.status-cancelled {
+.webtivus-enrolments-wrap .status-cancelled, .webtivus-admin-wrap .status-cancelled, .webtivus-settings-wrap .status-cancelled {
 	background: #fee2e2;
 	color: #b91c1c;
 	border: 1px solid #fecdd3;
 }
-.status-cancelled .status-dot { background: #dc2626; }
+.webtivus-enrolments-wrap .status-cancelled .status-dot, .webtivus-admin-wrap .status-cancelled .status-dot, .webtivus-settings-wrap .status-cancelled .status-dot { background: #dc2626; }
 
 /* Date */
-.date-cell {
+.webtivus-enrolments-wrap .date-cell, .webtivus-admin-wrap .date-cell, .webtivus-settings-wrap .date-cell {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
 }
 
-.date-main {
+.webtivus-enrolments-wrap .date-main, .webtivus-admin-wrap .date-main, .webtivus-settings-wrap .date-main {
 	font-weight: 600;
 	font-size: 12.5px;
 	color: #334155;
 }
 
-.date-time {
+.webtivus-enrolments-wrap .date-time, .webtivus-admin-wrap .date-time, .webtivus-settings-wrap .date-time {
 	font-size: 11px;
 	color: #94a3b8;
 }
 
 /* Actions */
-.action-btn-group {
+.webtivus-enrolments-wrap .action-btn-group, .webtivus-admin-wrap .action-btn-group, .webtivus-settings-wrap .action-btn-group {
 	display: inline-flex;
 	gap: 6px;
 	justify-content: flex-end;
 }
 
-.btn-action-approve {
+.webtivus-enrolments-wrap .btn-action-approve, .webtivus-admin-wrap .btn-action-approve, .webtivus-settings-wrap .btn-action-approve {
 	background: #10b981 !important;
 	color: #ffffff !important;
 	border: 1px solid #059669 !important;
@@ -1311,13 +1310,13 @@
 	transition: all 0.15s ease;
 }
 
-.btn-action-approve:hover {
+.webtivus-enrolments-wrap .btn-action-approve:hover, .webtivus-admin-wrap .btn-action-approve:hover, .webtivus-settings-wrap .btn-action-approve:hover {
 	background: #059669 !important;
 	transform: translateY(-1px);
 	box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
 }
 
-.btn-action-reject {
+.webtivus-enrolments-wrap .btn-action-reject, .webtivus-admin-wrap .btn-action-reject, .webtivus-settings-wrap .btn-action-reject {
 	background: #ffffff !important;
 	color: #ef4444 !important;
 	border: 1px solid #fca5a5 !important;
@@ -1329,13 +1328,13 @@
 	transition: all 0.15s ease;
 }
 
-.btn-action-reject:hover {
+.webtivus-enrolments-wrap .btn-action-reject:hover, .webtivus-admin-wrap .btn-action-reject:hover, .webtivus-settings-wrap .btn-action-reject:hover {
 	background: #fee2e2 !important;
 	color: #b91c1c !important;
 	border-color: #ef4444 !important;
 }
 
-.btn-action-revoke {
+.webtivus-enrolments-wrap .btn-action-revoke, .webtivus-admin-wrap .btn-action-revoke, .webtivus-settings-wrap .btn-action-revoke {
 	background: #ffffff !important;
 	color: #64748b !important;
 	border: 1px solid #cbd5e1 !important;
@@ -1347,13 +1346,13 @@
 	transition: all 0.15s ease;
 }
 
-.btn-action-revoke:hover {
+.webtivus-enrolments-wrap .btn-action-revoke:hover, .webtivus-admin-wrap .btn-action-revoke:hover, .webtivus-settings-wrap .btn-action-revoke:hover {
 	color: #dc2626 !important;
 	border-color: #fca5a5 !important;
 	background: #fef2f2 !important;
 }
 
-.btn-action-reactivate {
+.webtivus-enrolments-wrap .btn-action-reactivate, .webtivus-admin-wrap .btn-action-reactivate, .webtivus-settings-wrap .btn-action-reactivate {
 	background: #eff6ff !important;
 	color: #2563eb !important;
 	border: 1px solid #bfdbfe !important;
@@ -1364,7 +1363,7 @@
 	cursor: pointer;
 }
 
-.btn-action-reactivate:hover {
+.webtivus-enrolments-wrap .btn-action-reactivate:hover, .webtivus-admin-wrap .btn-action-reactivate:hover, .webtivus-settings-wrap .btn-action-reactivate:hover {
 	background: #2563eb !important;
 	color: #ffffff !important;
 }
@@ -1383,11 +1382,11 @@
 	gap: 10px;
 }
 
-.footer-count strong {
+.webtivus-enrolments-wrap .footer-count strong, .webtivus-admin-wrap .footer-count strong, .webtivus-settings-wrap .footer-count strong {
 	color: #0f172a;
 }
 
-.footer-hint {
+.webtivus-enrolments-wrap .footer-hint, .webtivus-admin-wrap .footer-hint, .webtivus-settings-wrap .footer-hint {
 	color: #94a3b8;
 	font-size: 12px;
 }
@@ -1440,10 +1439,10 @@
 	box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 	overflow: hidden;
 	box-sizing: border-box;
-	animation: modalSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+	animation: webtivusModalSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes modalSlideIn {
+@keyframes webtivusModalSlideIn {
 	from {
 		opacity: 0;
 		transform: scale(0.95) translateY(8px);
@@ -1464,7 +1463,7 @@
 	position: relative;
 }
 
-.modal-header-icon {
+.webtivus-admin-modal-overlay .modal-header-icon {
 	width: 40px;
 	height: 40px;
 	background: #ecfdf5;
@@ -1477,21 +1476,21 @@
 	flex-shrink: 0;
 }
 
-.modal-header-text h3 {
+.webtivus-admin-modal-overlay .modal-header-text h3 {
 	margin: 0 0 4px;
 	font-size: 16px;
 	font-weight: 700;
 	color: #0f172a;
 }
 
-.modal-header-text p {
+.webtivus-admin-modal-overlay .modal-header-text p {
 	margin: 0;
 	font-size: 12.5px;
 	color: #64748b;
 	line-height: 1.4;
 }
 
-.modal-close-icon {
+.webtivus-admin-modal-overlay .modal-close-icon {
 	position: absolute;
 	top: 16px;
 	right: 18px;
@@ -1504,7 +1503,7 @@
 	padding: 0;
 }
 
-.modal-close-icon:hover {
+.webtivus-admin-modal-overlay .modal-close-icon:hover {
 	color: #ef4444;
 }
 
@@ -1513,11 +1512,11 @@
 	margin: 0;
 }
 
-.modal-form-group {
+.webtivus-admin-modal-overlay .modal-form-group {
 	margin-bottom: 16px;
 }
 
-.modal-form-group label {
+.webtivus-admin-modal-overlay .modal-form-group label {
 	display: block;
 	font-size: 13px;
 	font-weight: 600;
@@ -1525,11 +1524,11 @@
 	margin-bottom: 6px;
 }
 
-.modal-form-group .req {
+.webtivus-admin-modal-overlay .modal-form-group .req {
 	color: #ef4444;
 }
 
-.modal-select {
+.webtivus-admin-modal-overlay .modal-select {
 	width: 100% !important;
 	padding: 8px 12px !important;
 	border: 1.5px solid #cbd5e1 !important;
@@ -1542,19 +1541,19 @@
 	box-sizing: border-box;
 }
 
-.modal-select:focus {
+.webtivus-admin-modal-overlay .modal-select:focus {
 	border-color: #10b981 !important;
 	box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15) !important;
 }
 
-.modal-actions {
+.webtivus-admin-modal-overlay .modal-actions {
 	display: flex;
 	justify-content: flex-end;
 	gap: 10px;
 	margin-top: 22px;
 }
 
-.btn-modal-cancel {
+.webtivus-admin-modal-overlay .btn-modal-cancel {
 	background: #ffffff !important;
 	border: 1.5px solid #cbd5e1 !important;
 	color: #475569 !important;
@@ -1565,12 +1564,12 @@
 	cursor: pointer;
 }
 
-.btn-modal-cancel:hover {
+.webtivus-admin-modal-overlay .btn-modal-cancel:hover {
 	background: #f8fafc !important;
 	color: #0f172a !important;
 }
 
-.btn-modal-submit {
+.webtivus-admin-modal-overlay .btn-modal-submit {
 	background: #10b981 !important;
 	border: 1px solid #059669 !important;
 	color: #ffffff !important;
@@ -1582,11 +1581,11 @@
 	box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
 }
 
-.btn-modal-submit:hover {
+.webtivus-admin-modal-overlay .btn-modal-submit:hover {
 	background: #059669 !important;
 }
 
-.modal-status-msg {
+.webtivus-admin-modal-overlay .modal-status-msg {
 	margin-top: 12px;
 	font-size: 13px;
 	line-height: 1.4;

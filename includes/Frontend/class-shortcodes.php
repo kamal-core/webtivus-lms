@@ -329,6 +329,7 @@ class Webtivus_LMS_Shortcodes {
 	 * - hero_subtitle: Custom hero subheading
 	 */
 	public static function render_courses_catalog( $atts = array() ) {
+		Webtivus_LMS::ensure_frontend_assets();
 		// Read site-wide defaults from Admin Settings
 		$opt_show_hero    = get_option( 'webtivus_catalog_show_hero', 'yes' );
 		$opt_hero_badge   = get_option( 'webtivus_catalog_hero_badge', '🎓 WEBTIVUS LMS ACADEMY' );
@@ -379,14 +380,14 @@ class Webtivus_LMS_Shortcodes {
 		$tax_query = array();
 		if ( ! empty( $atts['category'] ) ) {
 			$tax_query[] = array(
-				'taxonomy' => 'course_category',
+				'taxonomy' => 'webtivus_course_category',
 				'field'    => 'slug',
 				'terms'    => array_map( 'trim', explode( ',', $atts['category'] ) ),
 			);
 		}
 		if ( ! empty( $atts['level'] ) ) {
 			$tax_query[] = array(
-				'taxonomy' => 'course_level',
+				'taxonomy' => 'webtivus_course_level',
 				'field'    => 'slug',
 				'terms'    => array_map( 'trim', explode( ',', $atts['level'] ) ),
 			);
@@ -409,7 +410,7 @@ class Webtivus_LMS_Shortcodes {
 		}
 
 		$courses    = new WP_Query( $query_args );
-		$categories = get_terms( array( 'taxonomy' => 'course_category', 'hide_empty' => true ) );
+		$categories = get_terms( array( 'taxonomy' => 'webtivus_course_category', 'hide_empty' => true ) );
 
 		ob_start();
 		?>
@@ -653,6 +654,7 @@ class Webtivus_LMS_Shortcodes {
 	 * Clean, compact course listing without the large hero header, ideal for homepage/landing pages.
 	 */
 	public static function render_featured_courses( $atts = array() ) {
+		Webtivus_LMS::ensure_frontend_assets();
 		$defaults = array(
 			'count'         => 3,
 			'columns'       => 3,
@@ -670,6 +672,7 @@ class Webtivus_LMS_Shortcodes {
 	 * Embed a single standalone course card anywhere.
 	 */
 	public static function render_single_course_card( $atts = array() ) {
+		Webtivus_LMS::ensure_frontend_assets();
 		$atts = shortcode_atts(
 			array(
 				'id' => 0,
@@ -710,7 +713,7 @@ class Webtivus_LMS_Shortcodes {
 		$is_enrolled   = Webtivus_LMS_Course_Player::is_user_enrolled( $course_id );
 
 		// Taxonomies
-		$cats          = wp_get_post_terms( $course_id, 'course_category' );
+		$cats          = wp_get_post_terms( $course_id, 'webtivus_course_category' );
 		$cat_name      = ! empty( $cats ) && ! is_wp_error( $cats ) ? $cats[0]->name : 'Course';
 		$cat_slugs     = ! empty( $cats ) && ! is_wp_error( $cats ) ? implode( ' ', wp_list_pluck( $cats, 'slug' ) ) : '';
 
@@ -883,6 +886,7 @@ class Webtivus_LMS_Shortcodes {
 	 * Shortcode: [webtivus_student_dashboard]
 	 */
 	public static function render_student_dashboard() {
+		Webtivus_LMS::ensure_frontend_assets();
 		if ( ! is_user_logged_in() ) {
 			return '<div class="webtivus-notice">Please <a href="' . esc_url( wp_login_url( get_permalink() ) ) . '">log in</a> to access your student dashboard.</div>';
 		}
@@ -1223,6 +1227,7 @@ class Webtivus_LMS_Shortcodes {
 	 * World-Class Instructor Management Dashboard (White Theme, Full-Width, Complete Course & Media Control)
 	 */
 	public static function render_instructor_dashboard() {
+		Webtivus_LMS::ensure_frontend_assets( false, false, true );
 		$dashboard_url = get_permalink() ?: home_url( '/instructor-dashboard/' );
 
 		if ( ! is_user_logged_in() ) {
@@ -1763,7 +1768,7 @@ class Webtivus_LMS_Shortcodes {
 										<label style="display:block; font-size:13px; font-weight:700; color:#334155; margin-bottom:6px;">Category</label>
 										<select name="course_category" id="course_category" class="webtivus-input" style="width:100%; height:42px; border-radius:8px; border:1.5px solid #cbd5e1; padding:0 12px; font-weight:600;">
 											<?php
-											$cat_terms = get_terms( array( 'taxonomy' => 'course_category', 'hide_empty' => false ) );
+											$cat_terms = get_terms( array( 'taxonomy' => 'webtivus_course_category', 'hide_empty' => false ) );
 											if ( ! empty( $cat_terms ) && ! is_wp_error( $cat_terms ) ) :
 												foreach ( $cat_terms as $ct ) :
 													echo '<option value="' . esc_attr( $ct->term_id ) . '">' . esc_html( $ct->name ) . '</option>';
@@ -2202,7 +2207,7 @@ class Webtivus_LMS_Shortcodes {
 		$content       = isset( $_POST['course_content'] ) ? wp_kses_post( wp_unslash( $_POST['course_content'] ) ) : '';
 		$approval_mode = get_option( 'webtivus_instructor_course_approval', 'review' );
 		$is_admin      = current_user_can( 'manage_options' );
-		$req_status    = ( isset( $_POST['course_status'] ) && 'draft' === $_POST['course_status'] ) ? 'draft' : 'publish';
+		$req_status    = ( isset( $_POST['course_status'] ) && 'draft' === sanitize_key( wp_unslash( $_POST['course_status'] ) ) ) ? 'draft' : 'publish';
 
 		if ( 'draft' === $req_status ) {
 			$status  = 'draft';
@@ -2217,7 +2222,7 @@ class Webtivus_LMS_Shortcodes {
 			}
 		}
 
-		$price_type   = ( isset( $_POST['course_price_type'] ) && 'paid' === $_POST['course_price_type'] ) ? 'paid' : 'free';
+		$price_type   = ( isset( $_POST['course_price_type'] ) && 'paid' === sanitize_key( wp_unslash( $_POST['course_price_type'] ) ) ) ? 'paid' : 'free';
 		$reg_price    = isset( $_POST['course_regular_price'] ) ? sanitize_text_field( wp_unslash( $_POST['course_regular_price'] ) ) : '';
 		$sale_price   = isset( $_POST['course_sale_price'] ) ? sanitize_text_field( wp_unslash( $_POST['course_sale_price'] ) ) : '';
 		$duration     = isset( $_POST['course_duration'] ) ? sanitize_text_field( wp_unslash( $_POST['course_duration'] ) ) : '';
@@ -2292,15 +2297,15 @@ class Webtivus_LMS_Shortcodes {
 
 		if ( $thumbnail_id > 0 ) {
 			set_post_thumbnail( $course_id, $thumbnail_id );
-		} elseif ( 0 === $thumbnail_id && isset( $_POST['course_thumbnail_removed'] ) && '1' === $_POST['course_thumbnail_removed'] ) {
+		} elseif ( 0 === $thumbnail_id && isset( $_POST['course_thumbnail_removed'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['course_thumbnail_removed'] ) ) ) {
 			delete_post_thumbnail( $course_id );
 		}
 
 		if ( $category_id > 0 ) {
-			wp_set_object_terms( $course_id, (int) $category_id, 'course_category' );
+			wp_set_object_terms( $course_id, (int) $category_id, 'webtivus_course_category' );
 		}
 		if ( ! empty( $level ) ) {
-			wp_set_object_terms( $course_id, $level, 'course_level' );
+			wp_set_object_terms( $course_id, $level, 'webtivus_course_level' );
 		}
 
 		wp_send_json_success( array(
@@ -2332,9 +2337,9 @@ class Webtivus_LMS_Shortcodes {
 			wp_send_json_error( array( 'message' => 'Access denied.' ) );
 		}
 
-		$categories = wp_get_post_terms( $course_id, 'course_category' );
+		$categories = wp_get_post_terms( $course_id, 'webtivus_course_category' );
 		$cat_id     = ! empty( $categories ) ? $categories[0]->term_id : 0;
-		$levels     = wp_get_post_terms( $course_id, 'course_level' );
+		$levels     = wp_get_post_terms( $course_id, 'webtivus_course_level' );
 		$level_name = ! empty( $levels ) ? $levels[0]->name : 'All Levels';
 		$thumb_id   = get_post_thumbnail_id( $course_id ) ?: 0;
 		$thumb_url  = $thumb_id ? wp_get_attachment_image_url( $thumb_id, 'medium' ) : '';
@@ -2515,7 +2520,7 @@ class Webtivus_LMS_Shortcodes {
 		$source    = isset( $_POST['video_source'] ) ? sanitize_text_field( wp_unslash( $_POST['video_source'] ) ) : 'youtube';
 		$video_url = isset( $_POST['video_url'] ) ? esc_url_raw( wp_unslash( $_POST['video_url'] ) ) : '';
 		$duration  = isset( $_POST['duration'] ) ? sanitize_text_field( wp_unslash( $_POST['duration'] ) ) : '';
-		$is_prev   = ( isset( $_POST['is_preview'] ) && 'yes' === $_POST['is_preview'] ) ? 'yes' : 'no';
+		$is_prev   = ( isset( $_POST['is_preview'] ) && 'yes' === sanitize_key( wp_unslash( $_POST['is_preview'] ) ) ) ? 'yes' : 'no';
 
 		if ( empty( $title ) ) {
 			wp_send_json_error( array( 'message' => __( 'Lesson title is required.', 'webtivus-lms' ) ) );
@@ -2581,32 +2586,14 @@ class Webtivus_LMS_Shortcodes {
 		$time_limit    = isset( $_POST['time_limit'] ) ? absint( $_POST['time_limit'] ) : 15;
 		$passing_grade = isset( $_POST['passing_grade'] ) ? absint( $_POST['passing_grade'] ) : 80;
 		$max_attempts  = isset( $_POST['max_attempts'] ) ? absint( $_POST['max_attempts'] ) : 3;
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Raw JSON input decoded and thoroughly sanitized per field below.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON payload decoded and recursively sanitized immediately below.
 		$questions_raw = isset( $_POST['questions_json'] ) ? wp_unslash( $_POST['questions_json'] ) : '';
 
 		$questions = array();
-		if ( ! empty( $questions_raw ) ) {
+		if ( ! empty( $questions_raw ) && is_string( $questions_raw ) ) {
 			$decoded = json_decode( $questions_raw, true );
-			if ( is_array( $decoded ) ) {
-				foreach ( $decoded as $q ) {
-					$opts = array();
-					if ( ! empty( $q['options'] ) && is_array( $q['options'] ) ) {
-						foreach ( $q['options'] as $opt ) {
-							$opts[] = array(
-								'text'       => sanitize_text_field( $opt['text'] ?? '' ),
-								'is_correct' => ! empty( $opt['is_correct'] ),
-							);
-						}
-					}
-					$questions[] = array(
-						'id'          => sanitize_key( $q['id'] ?? uniqid( 'q_' ) ),
-						'type'        => sanitize_key( $q['type'] ?? 'single_choice' ),
-						'title'       => sanitize_text_field( $q['title'] ?? '' ),
-						'mark'        => floatval( $q['mark'] ?? 10 ),
-						'options'     => $opts,
-						'explanation' => sanitize_textarea_field( $q['explanation'] ?? '' ),
-					);
-				}
+			if ( JSON_ERROR_NONE === json_last_error() && is_array( $decoded ) ) {
+				$questions = Webtivus_LMS_Quiz_CPT::sanitize_questions_data( Webtivus_LMS_Quiz_CPT::sanitize_recursive( $decoded ) );
 			}
 		}
 
@@ -3268,8 +3255,9 @@ class Webtivus_LMS_Shortcodes {
 	 * Handle 1-click enrollment for free courses (C3 Fix)
 	 */
 	public static function handle_free_course_enrollment() {
-		if ( isset( $_GET['action'] ) && 'webtivus_free_enroll' === $_GET['action'] && isset( $_GET['course_id'] ) ) {
-			$course_id = absint( $_GET['course_id'] );
+		$enroll_action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
+		if ( 'webtivus_free_enroll' === $enroll_action && isset( $_GET['course_id'] ) ) {
+			$course_id = absint( wp_unslash( $_GET['course_id'] ) );
 			if ( ! $course_id ) {
 				return;
 			}
@@ -3575,6 +3563,7 @@ class Webtivus_LMS_Shortcodes {
 	 * Shortcode: [webtivus_header_auth]
 	 */
 	public static function render_header_auth() {
+		Webtivus_LMS::ensure_frontend_assets();
 		$student_login_url = self::get_student_login_url();
 		$logout_url        = wp_logout_url( home_url( '/' ) );
 
@@ -3634,6 +3623,7 @@ class Webtivus_LMS_Shortcodes {
 	 * Standalone LMS Student Login & Registration Portal
 	 */
 	public static function render_student_auth( $atts = array() ) {
+		Webtivus_LMS::ensure_frontend_assets();
 		$atts = shortcode_atts(
 			array(
 				'redirect'     => '',

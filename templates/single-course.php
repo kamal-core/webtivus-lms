@@ -69,9 +69,9 @@ if ( ! empty( $curriculum[0]['items'][0]['id'] ) ) {
 }
 
 // Taxonomies
-$categories = wp_get_post_terms( $course_id, 'course_category' );
+$categories = wp_get_post_terms( $course_id, 'webtivus_course_category' );
 $cat_name   = ! empty( $categories ) ? $categories[0]->name : 'Web Development';
-$levels     = wp_get_post_terms( $course_id, 'course_level' );
+$levels     = wp_get_post_terms( $course_id, 'webtivus_course_level' );
 $level_name = ! empty( $levels ) ? $levels[0]->name : 'All Levels';
 
 // Author & Updates

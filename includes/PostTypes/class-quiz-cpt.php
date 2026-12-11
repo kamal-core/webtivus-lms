@@ -171,7 +171,7 @@ class Webtivus_LMS_Quiz_CPT {
 		}
 
 		$time_limit    = isset( $_POST['webtivus_quiz_time_limit'] ) ? absint( $_POST['webtivus_quiz_time_limit'] ) : 15;
-		$passing_grade = isset( $_POST['webtivus_quiz_passing_grade'] ) ? floatval( $_POST['webtivus_quiz_passing_grade'] ) : 80;
+		$passing_grade = isset( $_POST['webtivus_quiz_passing_grade'] ) ? floatval( sanitize_text_field( wp_unslash( $_POST['webtivus_quiz_passing_grade'] ) ) ) : 80;
 		$max_attempts  = isset( $_POST['webtivus_quiz_max_attempts'] ) ? absint( $_POST['webtivus_quiz_max_attempts'] ) : 3;
 		$shuffle       = isset( $_POST['webtivus_quiz_shuffle'] ) ? 'yes' : 'no';
 		$proctor_tab   = isset( $_POST['webtivus_anti_cheat_tab_switch'] ) ? 'yes' : 'no';
@@ -185,31 +185,11 @@ class Webtivus_LMS_Quiz_CPT {
 		update_post_meta( $post_id, '_webtivus_anti_cheat_fullscreen', $proctor_fs );
 
 		if ( isset( $_POST['webtivus_quiz_questions_json'] ) ) {
-			// H-SEC-5 Fix: Sanitize quiz questions per field server-side
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Raw JSON input decoded and thoroughly sanitized per field below.
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON payload decoded and recursively sanitized immediately below.
 			$raw_json = wp_unslash( $_POST['webtivus_quiz_questions_json'] );
-			$decoded  = json_decode( $raw_json, true );
-			if ( is_array( $decoded ) ) {
-				$sanitized_questions = array();
-				foreach ( $decoded as $q ) {
-					$opts = array();
-					if ( ! empty( $q['options'] ) && is_array( $q['options'] ) ) {
-						foreach ( $q['options'] as $opt ) {
-							$opts[] = array(
-								'text'       => sanitize_text_field( $opt['text'] ?? '' ),
-								'is_correct' => ! empty( $opt['is_correct'] ),
-							);
-						}
-					}
-					$sanitized_questions[] = array(
-						'id'          => sanitize_key( $q['id'] ?? uniqid( 'q_' ) ),
-						'type'        => sanitize_key( $q['type'] ?? 'single_choice' ),
-						'title'       => sanitize_text_field( $q['title'] ?? '' ),
-						'mark'        => floatval( $q['mark'] ?? 10 ),
-						'options'     => $opts,
-						'explanation' => sanitize_textarea_field( $q['explanation'] ?? '' ),
-					);
-				}
+			$decoded  = is_string( $raw_json ) ? json_decode( $raw_json, true ) : null;
+			if ( JSON_ERROR_NONE === json_last_error() && is_array( $decoded ) ) {
+				$sanitized_questions = self::sanitize_questions_data( self::sanitize_recursive( $decoded ) );
 				update_post_meta( $post_id, '_webtivus_quiz_questions_data', $sanitized_questions );
 			}
 		}
@@ -231,5 +211,67 @@ class Webtivus_LMS_Quiz_CPT {
 				delete_post_meta( $post_id, '_webtivus_topic_id' );
 			}
 		}
+	}
+
+	/**
+	 * Recursively sanitize decoded JSON values (keys and leaf values).
+	 *
+	 * @param mixed $value Decoded JSON data.
+	 * @return mixed
+	 */
+	public static function sanitize_recursive( $value ) {
+		if ( is_array( $value ) ) {
+			$sanitized = array();
+			foreach ( $value as $key => $item ) {
+				$clean_key               = is_string( $key ) ? sanitize_key( $key ) : (int) $key;
+				$sanitized[ $clean_key ] = self::sanitize_recursive( $item );
+			}
+			return $sanitized;
+		}
+		if ( is_bool( $value ) || is_int( $value ) || is_float( $value ) || is_null( $value ) ) {
+			return $value;
+		}
+		return sanitize_textarea_field( (string) $value );
+	}
+
+	/**
+	 * Normalize and sanitize structured quiz questions decoded from JSON.
+	 *
+	 * @param mixed $decoded Decoded array of quiz question entries.
+	 * @return array
+	 */
+	public static function sanitize_questions_data( $decoded ) {
+		if ( ! is_array( $decoded ) ) {
+			return array();
+		}
+
+		$sanitized_questions = array();
+		foreach ( $decoded as $q ) {
+			if ( ! is_array( $q ) ) {
+				continue;
+			}
+			$opts = array();
+			if ( ! empty( $q['options'] ) && is_array( $q['options'] ) ) {
+				foreach ( $q['options'] as $opt ) {
+					if ( ! is_array( $opt ) ) {
+						continue;
+					}
+					$opts[] = array(
+						'text'       => sanitize_text_field( (string) ( $opt['text'] ?? '' ) ),
+						'is_correct' => ! empty( $opt['is_correct'] ),
+					);
+				}
+			}
+			$sanitized_questions[] = array(
+				'id'          => sanitize_key( (string) ( $q['id'] ?? uniqid( 'q_' ) ) ),
+				'type'        => sanitize_key( (string) ( $q['type'] ?? 'single_choice' ) ),
+				'title'       => sanitize_text_field( (string) ( $q['title'] ?? '' ) ),
+				'mark'        => floatval( $q['mark'] ?? 10 ),
+				'options'     => $opts,
+				'explanation' => sanitize_textarea_field( (string) ( $q['explanation'] ?? '' ) ),
+			);
+		}
+
+		return $sanitized_questions;
 	}
 }

@@ -37,7 +37,7 @@ class Webtivus_LMS_Code_Playground {
 					<textarea id="webtivus-code-editor" class="webtivus-code-textarea" spellcheck="false"><?php echo esc_textarea( $init_code ); ?></textarea>
 				</div>
 				<div class="webtivus-preview-panel">
-					<iframe id="webtivus-preview-frame" sandbox="allow-scripts allow-same-origin allow-modals" title="Live Preview"></iframe>
+					<iframe id="webtivus-preview-frame" sandbox="allow-scripts allow-modals" title="Live Preview"></iframe>
 				</div>
 			</div>
 		</div>

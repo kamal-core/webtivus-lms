@@ -145,9 +145,17 @@ class Webtivus_LMS_Lesson_CPT {
 		$duration     = isset( $_POST['webtivus_lesson_duration'] ) ? sanitize_text_field( wp_unslash( $_POST['webtivus_lesson_duration'] ) ) : '';
 		$is_preview   = isset( $_POST['webtivus_is_preview'] ) ? 'yes' : 'no';
 		$sandbox      = isset( $_POST['webtivus_enable_code_playground'] ) ? 'yes' : 'no';
-		$sand_lang    = isset( $_POST['webtivus_playground_lang'] ) ? sanitize_text_field( wp_unslash( $_POST['webtivus_playground_lang'] ) ) : 'web';
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Raw source code for code playground editor.
-		$sand_code    = isset( $_POST['webtivus_playground_init_code'] ) ? wp_unslash( $_POST['webtivus_playground_init_code'] ) : '';
+		$sand_lang    = isset( $_POST['webtivus_playground_lang'] ) ? sanitize_key( wp_unslash( $_POST['webtivus_playground_lang'] ) ) : 'web';
+		if ( ! in_array( $sand_lang, array( 'web', 'python' ), true ) ) {
+			$sand_lang = 'web';
+		}
+		if ( isset( $_POST['webtivus_playground_init_code'] ) ) {
+			$sand_code = ( 'python' === $sand_lang )
+				? sanitize_textarea_field( wp_unslash( $_POST['webtivus_playground_init_code'] ) )
+				: wp_kses( wp_unslash( $_POST['webtivus_playground_init_code'] ), self::get_playground_allowed_html() );
+		} else {
+			$sand_code = '';
+		}
 
 		update_post_meta( $post_id, '_webtivus_lesson_video_source', $video_source );
 		update_post_meta( $post_id, '_webtivus_lesson_video_url', $video_url );
@@ -174,5 +182,89 @@ class Webtivus_LMS_Lesson_CPT {
 				delete_post_meta( $post_id, '_webtivus_topic_id' );
 			}
 		}
+	}
+
+	/**
+	 * Allowed safe HTML tags and attributes for saved Code Playground starter snippets.
+	 * Scripts, iframes, and inline event handlers are stripped on save; learners write
+	 * runtime JS only inside the browser session's sandboxed iframe.
+	 *
+	 * @return array
+	 */
+	public static function get_playground_allowed_html() {
+		$common = array(
+			'id'    => true,
+			'class' => true,
+			'style' => true,
+			'title' => true,
+		);
+
+		return array(
+			'div'        => $common,
+			'span'       => $common,
+			'p'          => $common,
+			'section'    => $common,
+			'header'     => $common,
+			'footer'     => $common,
+			'main'       => $common,
+			'article'    => $common,
+			'aside'      => $common,
+			'nav'        => $common,
+			'h1'         => $common,
+			'h2'         => $common,
+			'h3'         => $common,
+			'h4'         => $common,
+			'h5'         => $common,
+			'h6'         => $common,
+			'ul'         => $common,
+			'ol'         => $common,
+			'li'         => $common,
+			'pre'        => $common,
+			'code'       => $common,
+			'blockquote' => $common,
+			'strong'     => $common,
+			'em'         => $common,
+			'b'          => $common,
+			'i'          => $common,
+			'u'          => $common,
+			'br'         => array(),
+			'hr'         => $common,
+			'style'      => array( 'type' => true ),
+			'a'          => array_merge(
+				$common,
+				array(
+					'href'   => true,
+					'target' => true,
+					'rel'    => true,
+				)
+			),
+			'img'        => array_merge(
+				$common,
+				array(
+					'src'    => true,
+					'alt'    => true,
+					'width'  => true,
+					'height' => true,
+				)
+			),
+			'button'     => array_merge( $common, array( 'type' => true ) ),
+			'input'      => array_merge(
+				$common,
+				array(
+					'type'        => true,
+					'name'        => true,
+					'value'       => true,
+					'placeholder' => true,
+				)
+			),
+			'label'      => array_merge( $common, array( 'for' => true ) ),
+			'form'       => $common,
+			'table'      => $common,
+			'thead'      => $common,
+			'tbody'      => $common,
+			'tr'         => $common,
+			'th'         => $common,
+			'td'         => $common,
+		);
 	}
 }

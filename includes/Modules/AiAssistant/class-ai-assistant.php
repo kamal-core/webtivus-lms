@@ -23,26 +23,77 @@ class Webtivus_LMS_Ai_Assistant {
 	}
 
 	/**
-	 * Call Google Gemini API
+	 * Generate AI text using WordPress 7.0+ AI Client when available, falling back
+	 * to optional direct Google Gemini API integration for WordPress 6.2-6.9.
 	 *
-	 * @param string $prompt User prompt.
+	 * @param string $prompt             User prompt.
 	 * @param string $system_instruction System role instruction.
-	 * @param bool   $json_mode Whether to enforce JSON response.
+	 * @param bool   $json_mode          Whether to enforce JSON response.
+	 * @return string|false
+	 */
+	public static function generate_ai_text( $prompt, $system_instruction = '', $json_mode = false ) {
+		self::$last_error = '';
+
+		// Prefer the native WordPress AI Client (core since WP 7.0) when a provider is configured.
+		if ( function_exists( 'wp_supports_ai' ) && function_exists( 'wp_ai_client_prompt' ) && wp_supports_ai() ) {
+			$builder = wp_ai_client_prompt( $prompt );
+			if ( ! empty( $system_instruction ) ) {
+				$builder->using_system_instruction( $system_instruction );
+			}
+			$builder->using_temperature( 0.7 );
+			$builder->using_max_tokens( 2048 );
+			if ( $json_mode ) {
+				$builder->as_json_response();
+			}
+
+			if ( $builder->is_supported_for_text_generation() ) {
+				$result = $builder->generate_text();
+				if ( ! is_wp_error( $result ) && '' !== trim( (string) $result ) ) {
+					return trim( (string) $result );
+				}
+				if ( is_wp_error( $result ) ) {
+					self::$last_error = sanitize_text_field( $result->get_error_message() );
+				}
+			}
+		}
+
+		return self::call_gemini_direct( $prompt, $system_instruction, $json_mode );
+	}
+
+	/**
+	 * Backward-compatible wrapper for AI text generation.
+	 *
+	 * @param string $prompt             User prompt.
+	 * @param string $system_instruction System role instruction.
+	 * @param bool   $json_mode          Whether to enforce JSON response.
 	 * @return string|false
 	 */
 	public static function call_gemini( $prompt, $system_instruction = '', $json_mode = false ) {
+		return self::generate_ai_text( $prompt, $system_instruction, $json_mode );
+	}
+
+	/**
+	 * Fallback direct Google Gemini API call for pre-WP 7.0 or explicit API key configurations.
+	 *
+	 * @param string $prompt             User prompt.
+	 * @param string $system_instruction System role instruction.
+	 * @param bool   $json_mode          Whether to enforce JSON response.
+	 * @return string|false
+	 */
+	private static function call_gemini_direct( $prompt, $system_instruction = '', $json_mode = false ) {
 		$api_key = get_option( 'webtivus_gemini_api_key' );
 		if ( empty( $api_key ) ) {
-			self::$last_error = 'Google Gemini API key is missing. Please configure it in Webtivus LMS Settings.';
+			if ( empty( self::$last_error ) ) {
+				self::$last_error = __( 'No AI provider is configured. Connect a provider in WordPress AI settings or add a Google Gemini API key in Webtivus LMS Settings.', 'webtivus-lms' );
+			}
 			return false;
 		}
 
-		// List of reliable Gemini models with automatic fallback (C7 Fix: dropped deprecated gemini-3.5-flash)
+		// List of reliable Gemini models with automatic fallback.
 		$models = array( 'gemini-3.8-flash', 'gemini-3.5-flash-lite' );
 
 		foreach ( $models as $model ) {
-			// C7 / M-COMP-2 Fix: Send API key via header, not URL query string
-			// phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- plugin supports WP 6.2+; direct Gemini integration is disclosed in readme and required for backwards compatibility
+			// phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- plugin supports WP 6.2+; used only when WP AI Client has no configured provider and the site owner provides an optional Gemini API key.
 			$url = 'https://generativelanguage.googleapis.com/v1beta/models/' . $model . ':generateContent';
 
 			$payload = array(
@@ -166,12 +217,7 @@ class Webtivus_LMS_Ai_Assistant {
 
 		$prompt = "Student asked: \"{$user_question}\"";
 
-		$api_key = get_option( 'webtivus_gemini_api_key' );
-		if ( empty( $api_key ) ) {
-			wp_send_json_error( array( 'message' => esc_html__( 'Google Gemini API key is not configured in Webtivus LMS Settings.', 'webtivus-lms' ) ) );
-		}
-
-		$ai_reply = self::call_gemini( $prompt, $system_instruction );
+		$ai_reply = self::generate_ai_text( $prompt, $system_instruction );
 
 		if ( ! empty( $ai_reply ) ) {
 			wp_send_json_success( array( 'reply' => $ai_reply ) );
@@ -209,7 +255,7 @@ class Webtivus_LMS_Ai_Assistant {
 		// Try dynamic AI generation with Gemini
 		$outline = self::generate_dynamic_outline( $title );
 		if ( empty( $outline ) ) {
-			wp_send_json_error( array( 'message' => esc_html( self::$last_error ?: __( 'AI curriculum generation failed. Please check your Gemini API key.', 'webtivus-lms' ) ) ) );
+			wp_send_json_error( array( 'message' => esc_html( self::$last_error ?: __( 'AI curriculum generation failed. Please configure an AI provider or Gemini API key.', 'webtivus-lms' ) ) ) );
 		}
 
 		// Insert topics & lessons into database
@@ -277,13 +323,36 @@ class Webtivus_LMS_Ai_Assistant {
 		$system = 'You are a master curriculum designer. Generate a structured 3-module course syllabus in valid JSON format matching this schema: [{"topic_title": "Module Name", "lessons": ["Lesson 1 Title", "Lesson 2 Title", "Lesson 3 Title"]}]';
 		$prompt = 'Create a comprehensive syllabus for the course: "' . $title . '". Output only the JSON array with 3 modules and 3 lessons each.';
 
-		$json_str = self::call_gemini( $prompt, $system, true );
+		$json_str = self::generate_ai_text( $prompt, $system, true );
 
 		if ( ! empty( $json_str ) ) {
 			$clean_json = preg_replace( '/^```(?:json)?\s*|\s*```$/i', '', trim( $json_str ) );
-			$parsed = json_decode( $clean_json, true );
-			if ( is_array( $parsed ) && ! empty( $parsed[0]['topic_title'] ) ) {
-				return $parsed;
+			$parsed     = json_decode( $clean_json, true );
+			if ( JSON_ERROR_NONE === json_last_error() && is_array( $parsed ) && ! empty( $parsed[0]['topic_title'] ) ) {
+				$sanitized_outline = array();
+				foreach ( $parsed as $topic_item ) {
+					if ( ! is_array( $topic_item ) ) {
+						continue;
+					}
+					$topic_title = sanitize_text_field( (string) ( $topic_item['topic_title'] ?? '' ) );
+					if ( '' === $topic_title ) {
+						continue;
+					}
+					$lessons = array();
+					if ( ! empty( $topic_item['lessons'] ) && is_array( $topic_item['lessons'] ) ) {
+						foreach ( $topic_item['lessons'] as $lesson_title ) {
+							$clean_lesson = sanitize_text_field( (string) $lesson_title );
+							if ( '' !== $clean_lesson ) {
+								$lessons[] = $clean_lesson;
+							}
+						}
+					}
+					$sanitized_outline[] = array(
+						'topic_title' => $topic_title,
+						'lessons'     => $lessons,
+					);
+				}
+				return ! empty( $sanitized_outline ) ? $sanitized_outline : false;
 			}
 		}
 
@@ -321,39 +390,19 @@ class Webtivus_LMS_Ai_Assistant {
 		$system = 'You are an educational assessment expert. Generate 3 high-quality quiz questions in JSON format: [{"id": "q_1", "type": "single_choice", "title": "Question text?", "mark": 10, "options": [{"text": "Option A", "is_correct": true}, {"text": "Option B", "is_correct": false}, {"text": "Option C", "is_correct": false}, {"text": "Option D", "is_correct": false}], "explanation": "Why correct"}]';
 		$prompt = 'Generate 3 high-quality quiz questions for quiz "' . $title . '" in course "' . $c_title . '". Output only JSON array.';
 
-		$json_str = self::call_gemini( $prompt, $system, true );
+		$json_str = self::generate_ai_text( $prompt, $system, true );
 
 		if ( ! empty( $json_str ) ) {
 			$clean_json = preg_replace( '/^```(?:json)?\s*|\s*```$/i', '', trim( $json_str ) );
-			$parsed = json_decode( $clean_json, true );
-			if ( is_array( $parsed ) && ! empty( $parsed[0]['title'] ) ) {
-				// Sanitize generated questions data before storing (H-SEC-5)
-				$sanitized_questions = array();
-				foreach ( $parsed as $q ) {
-					$opts = array();
-					if ( ! empty( $q['options'] ) && is_array( $q['options'] ) ) {
-						foreach ( $q['options'] as $opt ) {
-							$opts[] = array(
-								'text'       => sanitize_text_field( $opt['text'] ?? '' ),
-								'is_correct' => ! empty( $opt['is_correct'] ),
-							);
-						}
-					}
-					$sanitized_questions[] = array(
-						'id'          => sanitize_key( $q['id'] ?? uniqid( 'q_' ) ),
-						'type'        => sanitize_key( $q['type'] ?? 'single_choice' ),
-						'title'       => sanitize_text_field( $q['title'] ?? '' ),
-						'mark'        => floatval( $q['mark'] ?? 10 ),
-						'options'     => $opts,
-						'explanation' => sanitize_textarea_field( $q['explanation'] ?? '' ),
-					);
-				}
+			$parsed     = json_decode( $clean_json, true );
+			if ( JSON_ERROR_NONE === json_last_error() && is_array( $parsed ) && ! empty( $parsed[0]['title'] ) ) {
+				$sanitized_questions = Webtivus_LMS_Quiz_CPT::sanitize_questions_data( Webtivus_LMS_Quiz_CPT::sanitize_recursive( $parsed ) );
 				update_post_meta( $quiz_id, '_webtivus_quiz_questions_data', $sanitized_questions );
 				wp_send_json_success( array( 'questions' => $sanitized_questions ) );
 				return;
 			}
 		}
 
-		wp_send_json_error( array( 'message' => esc_html( self::$last_error ?: __( 'AI Quiz generation failed. Please verify your Gemini API key.', 'webtivus-lms' ) ) ) );
+		wp_send_json_error( array( 'message' => esc_html( self::$last_error ?: __( 'AI Quiz generation failed. Please verify your AI provider or Gemini API key.', 'webtivus-lms' ) ) ) );
 	}
 }

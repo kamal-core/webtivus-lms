@@ -110,9 +110,9 @@ class Webtivus_LMS_Assignment_CPT {
 			return;
 		}
 
-		$total_points  = isset( $_POST['webtivus_assignment_total_points'] ) ? floatval( $_POST['webtivus_assignment_total_points'] ) : 100;
-		$pass_points   = isset( $_POST['webtivus_assignment_pass_points'] ) ? floatval( $_POST['webtivus_assignment_pass_points'] ) : 50;
-		$duration_days = isset( $_POST['webtivus_assignment_duration_days'] ) ? absint( $_POST['webtivus_assignment_duration_days'] ) : 7;
+		$total_points  = isset( $_POST['webtivus_assignment_total_points'] ) ? floatval( sanitize_text_field( wp_unslash( $_POST['webtivus_assignment_total_points'] ) ) ) : 100;
+		$pass_points   = isset( $_POST['webtivus_assignment_pass_points'] ) ? floatval( sanitize_text_field( wp_unslash( $_POST['webtivus_assignment_pass_points'] ) ) ) : 50;
+		$duration_days = isset( $_POST['webtivus_assignment_duration_days'] ) ? absint( wp_unslash( $_POST['webtivus_assignment_duration_days'] ) ) : 7;
 		$allowed_files = isset( $_POST['webtivus_assignment_allowed_files'] ) ? sanitize_text_field( wp_unslash( $_POST['webtivus_assignment_allowed_files'] ) ) : 'pdf, zip';
 		$max_size_mb   = isset( $_POST['webtivus_assignment_max_size_mb'] ) ? absint( $_POST['webtivus_assignment_max_size_mb'] ) : 10;
 

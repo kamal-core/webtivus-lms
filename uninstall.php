@@ -19,9 +19,10 @@ function webtivus_uninstall_plugin() {
 
 	global $wpdb;
 
-	// 1. Drop all 10 LMS custom tables
+	// 1. Drop all 11 LMS custom tables
 	$webtivus_tables = array(
 		$wpdb->prefix . 'webtivus_topics',
+		$wpdb->prefix . 'webtivus_topic_items',
 		$wpdb->prefix . 'webtivus_enrolments',
 		$wpdb->prefix . 'webtivus_progress',
 		$wpdb->prefix . 'webtivus_quiz_attempts',
@@ -54,17 +55,11 @@ function webtivus_uninstall_plugin() {
 		}
 	}
 
-	// 3. Delete created plugin pages
-	$webtivus_page_options = array(
-		'webtivus_courses_page_id',
-		'webtivus_student_dashboard_page_id',
-		'webtivus_instructor_dashboard_page_id',
-		'webtivus_student_login_page_id',
-		'webtivus_become_instructor_page_id',
-	);
-	foreach ( $webtivus_page_options as $webtivus_opt_key ) {
-		$webtivus_page_id = (int) get_option( $webtivus_opt_key );
-		if ( $webtivus_page_id > 0 ) {
+	// 3. Delete only pages created directly by this plugin (never pre-existing linked pages).
+	$webtivus_created_pages = get_option( 'webtivus_created_page_ids', array() );
+	$webtivus_created_pages = is_array( $webtivus_created_pages ) ? array_values( array_unique( array_filter( array_map( 'absint', $webtivus_created_pages ) ) ) ) : array();
+	foreach ( $webtivus_created_pages as $webtivus_page_id ) {
+		if ( 'page' === get_post_type( $webtivus_page_id ) ) {
 			wp_delete_post( $webtivus_page_id, true );
 		}
 	}
